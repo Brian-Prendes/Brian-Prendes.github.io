@@ -147,6 +147,7 @@
     pointer-events: none; z-index: 10000;
     margin-left: -5px; margin-top: -5px;
     box-shadow: 0 0 15px 4px rgba(255, 215, 0, 0.8), 0 0 30px rgba(230, 183, 78, 0.5);
+    /* Scale on hover targets via JS */
     transition: width 0.3s, height 0.3s, border-radius 0.3s, margin 0.3s, background 0.3s;
   }
   .cursor-core.expanded {
@@ -188,6 +189,7 @@
   }
   .nav-links { display: flex; gap: 2rem; list-style: none; position: relative; }
  
+  /* Active nav pill */
   .nav-pill {
     position: absolute;
     bottom: -8px;
@@ -252,11 +254,13 @@
     scrollbar-width: thin;
     scrollbar-color: var(--gold) transparent;
     position: relative;
+    /* Inner glow via box-shadow inset */
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 0 transparent;
   }
   .project-block::-webkit-scrollbar { width: 6px; }
   .project-block::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
  
+  /* Second inner border pseudo element for depth */
   .project-block::before {
     content: '';
     position: absolute;
@@ -267,6 +271,7 @@
     transition: border-color 0.5s;
   }
  
+  /* Chromatic aberration on hover */
   .project-block:hover {
     border-color: rgba(230,183,78,0.6);
     transform: translateY(-4px);
@@ -356,6 +361,7 @@
     backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center;
     min-height: 480px; position: relative; overflow: hidden;
   }
+  /* Radial shine on hover */
   .phil-card::after {
     content: '';
     position: absolute;
@@ -401,7 +407,10 @@
   /* ============================================
      KINETIC HERO LETTERS
   ============================================ */
-  .kinetic-char { display: inline-block; }
+  .kinetic-char {
+    display: inline-block;
+    /* Each letter gets its own JS-driven translateY */
+  }
  
   /* ============================================
      SECTION SNAP BURST
@@ -444,14 +453,22 @@
     .scroll-filament, .slide-dots { display: none; }
   }
 </style>
+<style>
+    .proj-img.contain { background:#fff; }
+    .proj-img.contain img { object-fit:contain; }
+    .proj-img.contain:hover img { transform:none; }
+  </style>
 </head>
 <body>
  
+<!-- 3D BACKGROUND -->
 <canvas id="quantum-canvas"></canvas>
 <div class="vignette-overlay"></div>
  
+<!-- SNAP BURST CONTAINER -->
 <div class="snap-burst" id="snapBurst"></div>
  
+<!-- SCROLL FILAMENT & DOTS -->
 <div class="scroll-filament" id="scrollFilament"></div>
 <div class="slide-dots" id="slideDots"></div>
  
@@ -461,6 +478,7 @@
     <li><a href="#arm-project" data-nav="assistive">ASSISTIVE</a></li>
     <li><a href="#safe-slicer" data-nav="hardware">HARDWARE</a></li>
     <li><a href="#philosophy" data-nav="philosophy">APPROACH</a></li>
+    <li><a href="#drum-project" data-nav="community">COMMUNITY</a></li><li><a href="#research" data-nav="research">RESEARCH</a></li>
     <div class="nav-pill" id="navPill"></div>
   </ul>
 </nav>
@@ -483,7 +501,6 @@
     </p>
  
     <div style="margin-left: 5vw; display: flex; gap: 1rem; flex-wrap: wrap;">
-      <a href="BrianP_Resume_82XqL.pdf.pdf" download="Brian-Prendes_Resume.pdf" target="_blank" rel="noopener noreferrer" class="action-btn magnetic-target">📄 View / Download Resume</a>
       <a href="https://www.linkedin.com/in/brian-prendes-ab158a375/" target="_blank" rel="noopener noreferrer" class="action-btn outline magnetic-target">LinkedIn ↗</a>
       <a href="mailto:brianlprendes@gmail.com" target="_blank" rel="noopener noreferrer" class="action-btn outline magnetic-target">✉️ Email</a>
     </div>
@@ -493,7 +510,7 @@
 </div>
  
 <!-- ============ ASSISTIVE SYSTEMS ============ -->
-<div class="slide-section" id="arm-project" data-slide="1" data-nav="assistive">
+<div class="slide-section" id="arm-project" data-nav="assistive" data-slide="1">
   <div class="section-header"><span class="section-num">01</span><h2 class="section-title"><em>Assistive</em> Systems</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -529,7 +546,7 @@
   </div>
 </div>
  
-<div class="slide-section" id="wheelchair-scale" data-slide="2" data-nav="assistive">
+<div class="slide-section" id="wheelchair-scale" data-nav="assistive" data-slide="2">
   <div class="section-header"><span class="section-num">02</span><h2 class="section-title"><em>Assistive</em> Systems</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -563,7 +580,7 @@
   </div>
 </div>
  
-<div class="slide-section" id="glove-project" data-slide="3" data-nav="assistive">
+<div class="slide-section" id="glove-project" data-nav="assistive" data-slide="3">
   <div class="section-header"><span class="section-num">03</span><h2 class="section-title"><em>Assistive</em> Systems</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -588,14 +605,14 @@
         <div class="card-skills"><span class="skill-chip">Onshape (CAD)</span><span class="skill-chip">Silicone Casting</span><span class="skill-chip">Fabrication</span></div>
       </div>
       <div class="project-img-area">
-        <div class="placeholder-box">More fixes are to follow...</div>
+        <div class="proj-img "><img src="Images/Rehab-Glove-Actuator.jpg" alt="Ribbed silicone finger actuator"><div class="img-caption">Silicone Finger Actuator</div></div>
       </div>
     </div>
   </div>
 </div>
  
 <!-- ============ MECHANICAL HARDWARE ============ -->
-<div class="slide-section" id="safe-slicer" data-slide="4" data-nav="hardware">
+<div class="slide-section" id="safe-slicer" data-nav="hardware" data-slide="4">
   <div class="section-header"><span class="section-num">04</span><h2 class="section-title"><em>Mechanical</em> Hardware</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -627,7 +644,7 @@
   </div>
 </div>
  
-<div class="slide-section" id="vega" data-slide="5" data-nav="hardware">
+<div class="slide-section" id="vega" data-nav="hardware" data-slide="5">
   <div class="section-header"><span class="section-num">05</span><h2 class="section-title"><em>Embedded</em> Systems</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -679,7 +696,7 @@
   </div>
 </div>
  
-<div class="slide-section" id="pong" data-slide="6" data-nav="hardware">
+<div class="slide-section" id="pong" data-nav="hardware" data-slide="6">
   <div class="section-header"><span class="section-num">06</span><h2 class="section-title"><em>Embedded</em> Systems</h2></div>
   <div class="project-block wave-item">
     <div class="project-inner long-content">
@@ -714,9 +731,59 @@
   </div>
 </div>
  
+
+  <div class="slide-section" id="engine-holder" data-nav="hardware" data-slide="7">
+    <div class="section-header"><span class="section-num">07</span><h2 class="section-title"><em>Mechanical</em> Hardware</h2></div>
+    <div class="project-block wave-item"><div class="project-inner long-content">
+      <div class="text-content">
+        
+        <div class="card-title">Engine Holder</div>
+        
+        <div class="card-body"><div class="data-grid">
+          <div class="data-label">What / How</div><div class="data-value">A cradle that supports a cylindrical engine assembly horizontally: two arched ring supports locate the body, mounted on a flat base rail with through-holes for fastening.</div>
+        </div></div>
+        <div class="card-skills"><span class="skill-chip">Mechanical Design</span><span class="skill-chip">Fixturing</span></div>
+        
+      </div>
+      <div class="project-img-area"><div class="proj-img "><img src="Images/Engine-Holder.jpg" alt="Engine assembly seated in its holder"><div class="img-caption">Engine Seated in Holder</div></div></div>
+    </div></div>
+  </div>
+  <div class="slide-section" id="drum-project" data-nav="community" data-slide="8">
+    <div class="section-header"><span class="section-num">08</span><h2 class="section-title"><em>Community</em> Design</h2></div>
+    <div class="project-block wave-item"><div class="project-inner long-content">
+      <div class="text-content">
+        <div class="card-status">Sep 2026 – Present</div>
+        <div class="card-title">The Drum Project</div>
+        <div class="card-org">Memorial Project</div>
+        <div class="card-body"><div class="data-grid">
+          <div class="data-label">Context</div><div class="data-value">A memorial honoring a young victim of gun violence, creating a lasting tribute in his name.</div><div class="data-label">My Role</div><div class="data-value">Project lead. I coordinate planning, team efforts and execution, from concept to completion.</div><div class="data-label">What / How</div><div class="data-value">The CAD concept arranges three percussion stations around a curved base, with a crown-topped plaque at the center reading “Your Beat Goes On – In memory of King.”</div><div class="data-label">Outcome</div><div class="data-value">In progress.</div>
+        </div></div>
+        <div class="card-skills"><span class="skill-chip">Project Leadership</span><span class="skill-chip">CAD</span><span class="skill-chip">Team Coordination</span></div>
+        
+      </div>
+      <div class="project-img-area"><div class="proj-img contain"><img src="Images/Drum-Memorial.png" alt="CAD concept of the drum memorial"><div class="img-caption">Memorial Concept (CAD)</div></div></div>
+    </div></div>
+  </div>
+  <div class="slide-section" id="research" data-nav="research" data-slide="9">
+    <div class="section-header"><span class="section-num">09</span><h2 class="section-title"><em>Quantitative</em> Research</h2></div>
+    <div class="project-block wave-item"><div class="project-inner long-content">
+      <div class="text-content">
+        <div class="card-status">Mar 2026 – May 2026</div>
+        <div class="card-title">Markov Chain Approximations in Stock Market Sectors</div>
+        <div class="card-org">MATH 2220 Application Project, Yale University · with Savannah Felix</div>
+        <div class="card-body"><div class="data-grid">
+          <div class="data-label">Question</div><div class="data-value">Can pure probability predict the stock market? We examined volatility and equilibrium across three sectors.</div><div class="data-label">What / How</div><div class="data-value">Used two years of daily data for Technology (TSLA), Financial (JPM) and Utilities (DUK) to build row-stochastic transition matrices over Up, Down and Stagnant days, then solved for each steady-state vector.</div><div class="data-label">Findings</div><div class="data-value">Long-run probability of a stagnant day: TSLA 15%, JPM 33%, DUK 36%. JPM had the largest gap between Up (37%) and Down (30%) days.</div><div class="data-label">Limits</div><div class="data-value">The model only looks at today’s state and ignores outside factors and sector correlation, so on its own it is not a reliable trading tool.</div>
+        </div></div>
+        <div class="card-skills"><span class="skill-chip">Linear Algebra</span><span class="skill-chip">Markov Chains</span><span class="skill-chip">Wolfram</span><span class="skill-chip">Excel</span></div>
+        <a href="Papers/Markov-Chain-Stock-Sectors.pdf" target="_blank" rel="noopener" class="action-btn magnetic-target">Read the Paper</a>
+      </div>
+      <div class="project-img-area"><div class="proj-img contain"><img src="Images/Markov-Steady-State.png" alt="Bar chart of steady-state probabilities for TSLA, JPM and DUK"><div class="img-caption">Long-Term Equilibrium</div></div></div>
+    </div></div>
+  </div>
+
 <!-- ============ PHILOSOPHY ============ -->
-<div class="slide-section" id="philosophy" data-slide="7" data-nav="philosophy">
-  <div class="section-header"><span class="section-num">07</span><h2 class="section-title">How I <em>Think</em></h2></div>
+<div class="slide-section" id="philosophy" data-nav="philosophy" data-slide="10">
+  <div class="section-header"><span class="section-num">10</span><h2 class="section-title">How I <em>Think</em></h2></div>
   <div class="philosophy wave-item" style="background: transparent; border: none; padding: 0; overflow: visible;">
     <div class="phil-grid">
       <div class="phil-card">
@@ -738,7 +805,7 @@
   </div>
 </div>
  
-<div class="slide-section" id="footer" data-slide="8" style="align-items: center; text-align: center;">
+<div class="slide-section" id="footer" style="align-items: center; text-align: center;" data-slide="11">
   <h2 style="font-family: 'Syne'; font-size: 3rem; margin-bottom: 2rem;">Let's Connect.</h2>
   <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
     <a href="mailto:brianlprendes@gmail.com" target="_blank" rel="noopener noreferrer" class="action-btn magnetic-target" style="padding: 16px 36px; font-size: 1rem;">Email Me ↗</a>
@@ -747,8 +814,12 @@
   <span style="color: var(--ink-muted); margin-top: 3rem; font-size: 0.8rem; letter-spacing: 0.2em;">BRIAN PRENDES · YALE PHYSICS &amp; MECH E 2029</span>
 </div>
  
+<!-- MUSIC TOGGLE -->
 <div class="music-btn" id="musicToggle">🎧 ambient OFF</div>
  
+<!-- ============================================================
+     THREE.JS QUANTUM REACTOR — ENHANCED WITH DATA PILLARS
+============================================================ -->
 <script type="module">
   import * as THREE from 'three';
   import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -789,6 +860,7 @@
   }
   const particleTexture = createDustTexture();
  
+  // BASE OCEAN LAYER
   const width = 120, height = 120, segments = 90;
   const planeGeo = new THREE.PlaneGeometry(width, height, segments, segments);
   planeGeo.rotateX(-Math.PI / 2.1);
@@ -811,6 +883,7 @@
   const ocean = new THREE.Points(planeGeo, planeMat);
   scene.add(ocean);
  
+  // FLOATING DUST
   const floatCount = 600;
   const floatGeo = new THREE.BufferGeometry();
   const floatPos = new Float32Array(floatCount * 3);
@@ -834,6 +907,7 @@
   const driftingParticles = new THREE.Points(floatGeo, floatMat);
   scene.add(driftingParticles);
  
+  // SOLAR FLARES
   const flareCount = 40;
   const flareGeo = new THREE.BufferGeometry();
   const flarePos = new Float32Array(flareCount * 3);
@@ -864,6 +938,10 @@
   const flares = new THREE.Points(flareGeo, flareMat);
   scene.add(flares);
  
+  // ============================================================
+  // NEW: ARCHITECTURAL DATA PILLARS — sparse vertical columns
+  // rising from the ocean like a quantum city skyline
+  // ============================================================
   const pillarGroup = new THREE.Group();
   scene.add(pillarGroup);
  
@@ -875,6 +953,7 @@
     const baseH = 2 + Math.random() * 10;
     pillarPositions.push({ x: px, z: pz, h: baseH, phase: Math.random() * Math.PI * 2 });
  
+    // Each pillar is a vertical line of particles
     const pCount = Math.floor(baseH * 4);
     const pGeo = new THREE.BufferGeometry();
     const pPos = new Float32Array(pCount * 3);
@@ -885,6 +964,7 @@
       pPos[j*3+1] = (j / pCount) * baseH - 2;
       pPos[j*3+2] = pz + (Math.random()-0.5)*0.3;
  
+      // Gradient: blue at base → gold at apex
       const t = j / pCount;
       const baseColor = new THREE.Color(0x0033cc);
       const tipColor = new THREE.Color(0xE6B74E);
@@ -920,12 +1000,14 @@
     requestAnimationFrame(animate);
     time += 0.012;
  
+    // Ocean waves
     for(let i=0; i<vArr.length; i+=3){
       const x=vArr[i]; const z=vArr[i+2];
       vArr[i+1] = startY[i/3] + Math.sin(x*0.15+time)*1.5 + Math.cos(z*0.15+time)*1.5 + Math.sin((x+z)*0.05+time);
     }
     posAttribute.needsUpdate=true;
  
+    // Floating dust
     for(let i=0;i<floatCount;i++){
       driftPositions[i*3]+=floatVel[i].x;
       driftPositions[i*3+1]+=floatVel[i].y;
@@ -940,6 +1022,7 @@
     driftingParticles.geometry.attributes.position.needsUpdate=true;
     driftingParticles.rotation.y=time*0.05;
  
+    // Solar flares
     for(let i=0;i<flareCount;i++){
       if(flareLife[i]===0 && Math.random()<0.02){
         const oceanVertexCount=vArr.length/3;
@@ -960,11 +1043,13 @@
     flares.geometry.attributes.position.needsUpdate=true;
     flares.geometry.attributes.color.needsUpdate=true;
  
+    // Pillar pulse — each pillar breathes in scale Y
     pillarPositions.forEach((p, idx) => {
       const pillar = pillarGroup.children[idx];
       if(pillar){
         const pulse = 1 + Math.sin(time * 0.8 + p.phase) * 0.12;
         pillar.scale.y = pulse;
+        // Subtle opacity breath
         pillar.material && (pillar.material.opacity = 0.5 + Math.sin(time * 0.6 + p.phase) * 0.2);
       }
     });
@@ -985,7 +1070,13 @@
   });
 </script>
  
+<!-- ============================================================
+     UI LAYER — ALL ENHANCED INTERACTIONS
+============================================================ -->
 <script>
+// ──────────────────────────────────────────────
+// 1. AMBIENT MUSIC
+// ──────────────────────────────────────────────
 const audio = new Audio('https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3');
 audio.loop=true; audio.volume=0.06;
 let musicPlaying=false;
@@ -1005,11 +1096,15 @@ musicBtn.addEventListener('click',(e)=>{
   else{ audio.play().catch(()=>{}); musicPlaying=true; musicBtn.innerHTML='🎧 ambient ON'; }
 });
  
+// ──────────────────────────────────────────────
+// 2. SLIDE REGISTRATION + DOTS + FILAMENT
+// ──────────────────────────────────────────────
 const slides = Array.from(document.querySelectorAll('.slide-section'));
 const totalSlides = slides.length;
 const dotsContainer = document.getElementById('slideDots');
 const filament = document.getElementById('scrollFilament');
  
+// Create dots
 slides.forEach((slide, i) => {
   const dot = document.createElement('div');
   dot.className = 'slide-dot' + (i===0 ? ' active' : '');
@@ -1022,18 +1117,23 @@ function updateSlideState(idx){
   if(idx === currentSlide) return;
   currentSlide = idx;
  
+  // Dots
   document.querySelectorAll('.slide-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
  
+  // Filament fill
   const pct = Math.round((idx / (totalSlides-1)) * 100);
   const steps = [0,10,20,30,40,50,60,70,80,90,100];
   const closest = steps.reduce((a,b) => Math.abs(b-pct)<Math.abs(a-pct)?b:a);
   filament.className = 'scroll-filament' + (closest>0 ? ' p'+closest : '');
  
+  // Nav active pill
   updateNavPill(idx);
  
+  // Fire snap burst
   fireSnapBurst();
 }
  
+// Intersection observer for slides
 const slideObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if(entry.isIntersecting && entry.intersectionRatio > 0.5){
@@ -1044,6 +1144,9 @@ const slideObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 slides.forEach(slide => slideObserver.observe(slide));
  
+// ──────────────────────────────────────────────
+// 3. NAV ACTIVE PILL
+// ──────────────────────────────────────────────
 const navPill = document.getElementById('navPill');
 const navLinksEl = document.querySelectorAll('#navLinks a');
  
@@ -1069,6 +1172,9 @@ navPill.style.transition = 'left 0.5s cubic-bezier(0.2,0.9,0.4,1.1), width 0.5s 
 navPill.style.opacity = '0';
 setTimeout(()=>updateNavPill(0), 200);
  
+// ──────────────────────────────────────────────
+// 4. SNAP BURST — gold particles burst on slide change
+// ──────────────────────────────────────────────
 const burstContainer = document.getElementById('snapBurst');
 function fireSnapBurst(){
   const pCount = 18;
@@ -1098,6 +1204,9 @@ function fireSnapBurst(){
   }
 }
  
+// ──────────────────────────────────────────────
+// 5. GSAP SCROLL REVEALS
+// ──────────────────────────────────────────────
 gsap.registerPlugin(ScrollTrigger);
 document.querySelectorAll('.wave-item').forEach((item) => {
   gsap.fromTo(item,
@@ -1112,11 +1221,17 @@ document.querySelectorAll('.wave-item').forEach((item) => {
   );
 });
  
+// ──────────────────────────────────────────────
+// 6. CINEMATIC HERO ENTRANCE
+// ──────────────────────────────────────────────
 gsap.fromTo('.hero-eyebrow, .hero-name, .hero-desc, .action-btn',
   { opacity: 0, y: 50, filter: "blur(10px)" },
   { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.8, stagger: 0.2, ease: "power4.out", delay: 0.3 }
 );
  
+// ──────────────────────────────────────────────
+// 7. KINETIC HERO TEXT — sine wave float per letter
+// ──────────────────────────────────────────────
 function wrapLetters(el){
   const text = el.textContent;
   el.innerHTML = '';
@@ -1140,8 +1255,12 @@ function animateKinetic(){
   });
   requestAnimationFrame(animateKinetic);
 }
+// Start kinetic only after hero fades in
 setTimeout(animateKinetic, 2000);
  
+// ──────────────────────────────────────────────
+// 8. MAGNETIC CURSOR SYSTEM
+// ──────────────────────────────────────────────
 const cursorCore = document.createElement('div');
 cursorCore.className = 'cursor-core';
 document.body.appendChild(cursorCore);
@@ -1161,6 +1280,7 @@ let mouseX = window.innerWidth/2;
 let mouseY = window.innerHeight/2;
 let isHoveringMagnetic = false;
  
+// Detect magnetic targets
 const magneticTargets = document.querySelectorAll('.magnetic-target, .action-btn, .phil-card, .project-block, nav');
 magneticTargets.forEach(el => {
   el.addEventListener('mouseenter', () => {
@@ -1192,6 +1312,10 @@ function renderCursorTrail(){
 }
 renderCursorTrail();
  
+// ──────────────────────────────────────────────
+// 9. SCROLL-LINKED CANVAS DEPTH SHIFT
+//    — ocean tilts slightly based on scroll position
+// ──────────────────────────────────────────────
 let lastScrollY = 0;
 window.addEventListener('scroll', () => {
   lastScrollY = window.scrollY;
