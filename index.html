@@ -454,7 +454,7 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 104;
+      z-index: 124;
       pointer-events: none;
       display: none;
       transition: opacity 0.28s ease;
@@ -464,7 +464,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 107;
+      z-index: 127;
       pointer-events: none;
       width: 8px;
       height: 8px;
@@ -489,7 +489,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 106;
+      z-index: 126;
       pointer-events: none;
       width: 40px;
       height: 40px;
@@ -1009,9 +1009,264 @@
     .thought-card:hover {
       border-color: var(--card-accent, var(--accent));
     }
+
+    /* =====================================================================
+       UNIQUE HARMONIC INTRODUCTION SCREEN (NO 0-100 COUNTER)
+    ===================================================================== */
+    body.is-intro-active {
+      overflow: hidden;
+    }
+
+    #introScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F4F7FF;
+      background: transparent;
+      user-select: none;
+    }
+
+    .intro-curtain-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .intro-atmosphere {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(56vw 52vh at 50% 44%, rgba(26, 47, 251, 0.34), transparent 68%),
+        radial-gradient(40vw 36vh at 74% 26%, rgba(0, 194, 255, 0.20), transparent 64%),
+        radial-gradient(36vw 32vh at 24% 76%, rgba(255, 59, 92, 0.14), transparent 66%);
+      transition: opacity 0.45s ease;
+    }
+
+    .intro-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.05) 100%);
+      mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.05) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 5vw;
+      will-change: transform, opacity;
+    }
+
+    .intro-ring-cw {
+      transform-origin: 100px 100px;
+      animation: introSpinCW 18s linear infinite;
+    }
+    .intro-ring-ccw {
+      transform-origin: 100px 100px;
+      animation: introSpinCCW 12s linear infinite;
+    }
+    @keyframes introSpinCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes introSpinCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+
+    .intro-phase-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 1.35em;
+      overflow: hidden;
+    }
+    .intro-phase-word {
+      display: inline-block;
+      transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .intro-phase-word.is-swapping {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .intro-pulse-track {
+      position: relative;
+      width: min(260px, 68vw);
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .intro-pulse-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #00C2FF 40%, #FFFFFF 55%, #FF3B5C 85%, transparent 100%);
+      animation: introResonanceSweep 1.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    @keyframes introResonanceSweep {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
+    }
+
+    /* =====================================================================
+       SUBTLE BOUNDARY SCROLL CHARGE INDICATOR (MOUSE WHEEL CHAPTER CUE)
+    ===================================================================== */
+    #edgeCue {
+      position: fixed;
+      left: 50%;
+      bottom: 5.2rem;
+      transform: translate(-50%, 14px) scale(0.96);
+      z-index: 66;
+      pointer-events: none;
+      opacity: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      max-width: min(90vw, 420px);
+      transition: opacity 0.24s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 960px) {
+      #edgeCue {
+        bottom: 1.38rem;
+      }
+    }
+    #edgeCue.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .edge-cue-bar {
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .edge-cue-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: transform 0.08s linear;
+    }
   </style>
 </head>
-<body data-theme="hero" class="font-sans">
+<body data-theme="hero" class="font-sans is-intro-active">
+
+  <!-- =========================================================
+       UNIQUE HARMONIC CALIBRATION INTRODUCTION SCREEN
+       (No 0-100 counter — settles live waveform while page loads)
+  ========================================================== -->
+  <div id="introScreen" role="dialog" aria-modal="true" aria-label="Introduction">
+    <svg class="intro-curtain-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Secondary electric ultramarine trailing wave behind the dark veil -->
+      <path id="introAccentPath" fill="#1A2FFB" d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"></path>
+      <!-- Primary midnight studio veil -->
+      <path id="introBgPath" fill="#070A18" d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"></path>
+    </svg>
+    <div id="introAtmosphere" class="intro-atmosphere" aria-hidden="true"></div>
+    <div id="introGrid" class="intro-grid" aria-hidden="true"></div>
+
+    <div id="introContent" class="intro-inner">
+      <!-- Top Drafting Metadata -->
+      <div class="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/65">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#00C2FF]"></span>
+          <span>Yale · Physics &amp; Mech E</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline">41.31°N · 72.92°W</span>
+          <span class="w-2 h-2 rounded-full bg-[#E2FF3B] animate-pulse"></span>
+        </div>
+      </div>
+
+      <!-- Centerpiece: Gimbal Rings + Live Damped Harmonic Equilibrium Wave -->
+      <div class="flex flex-col items-center justify-center text-center my-auto py-8">
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-7 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible" aria-hidden="true">
+            <!-- Outer blueprint calibration ring -->
+            <g class="intro-ring-cw">
+              <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="4 7" />
+              <circle cx="100" cy="12" r="2.6" fill="#00C2FF" />
+              <circle cx="100" cy="188" r="2.2" fill="#FF3B5C" />
+            </g>
+            <!-- Inner gimbal split arcs -->
+            <g class="intro-ring-ccw">
+              <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(0,194,255,0.48)" stroke-width="1.35" stroke-dasharray="58 28 32 24" stroke-linecap="round" />
+            </g>
+            <!-- Registration crosshair -->
+            <line x1="100" y1="22" x2="100" y2="178" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+            <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
+            <!-- Live harmonic wave that damps toward equilibrium as assets finish loading -->
+            <path id="introWaveGlow" fill="none" stroke="rgba(0,194,255,0.34)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M 14 100 L 186 100" />
+            <path id="introWavePath" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M 14 100 L 186 100" />
+            <!-- Focal diamond core -->
+            <polygon id="introCore" points="100,93 107,100 100,107 93,100" fill="#E2FF3B" opacity="0.92" />
+          </svg>
+        </div>
+
+        <h1 class="font-sans font-extrabold tracking-[-0.045em] leading-[0.94] text-[clamp(2.5rem,7.2vw,6rem)] mb-4 text-white">
+          <span class="split-mask"><span class="split-inner intro-title-part">Brian <em class="font-serif italic font-normal text-[#00C2FF]">Prendes</em></span></span>
+        </h1>
+
+        <p class="intro-sub text-sm sm:text-base text-white/70 font-medium max-w-md mb-6 tracking-[-0.01em]">
+          Physical systems, engineered for real constraints.
+        </p>
+
+        <!-- Resonant Harmonic Bar (no numerical percent) -->
+        <div class="intro-pulse-track" aria-hidden="true">
+          <div class="intro-pulse-bar"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Phrase & Skip Button -->
+      <div class="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
+        <div class="flex items-center gap-2.5 text-white/75 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1A2FFB] flex-shrink-0"></span>
+          <span class="intro-phase-slot">
+            <span id="introPhaseWord" class="intro-phase-word truncate">Drafting constraints</span>
+          </span>
+        </div>
+
+        <button id="introSkipBtn" type="button" data-cursor="ENTER" class="px-4 py-2 rounded-full border border-white/25 bg-white/5 hover:bg-white hover:text-[#070A18] text-white transition-colors cursor-pointer flex-shrink-0">
+          Enter ↗
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        ARCHITECTURAL BACKDROP + STUDIO-LIT 3D SCULPTURAL CANVAS
@@ -1040,6 +1295,16 @@
       <div id="curtainNum" class="font-mono text-xs uppercase tracking-[0.26em] opacity-80 mb-2">01 // ASSISTIVE</div>
       <div id="curtainTitle" class="font-sans font-extrabold text-4xl sm:text-6xl tracking-[-0.03em]">Pediatric Prosthetic Arm</div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       SUBTLE WHEEL BOUNDARY CHARGE INDICATOR
+  ========================================================== -->
+  <div id="edgeCue" role="status" aria-live="polite">
+    <span id="edgeCueLabel" class="font-mono text-[10px] uppercase tracking-[0.14em] truncate">Next chapter ↓</span>
+    <span class="edge-cue-bar" aria-hidden="true">
+      <span id="edgeCueFill" class="edge-cue-fill"></span>
+    </span>
   </div>
 
   <!-- =========================================================
@@ -1096,7 +1361,7 @@
       </div>
 
       <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-white/60">
-        <span>TIP: Use ↑ / ↓ arrow keys to transition chapters · Click background to ripple the sea &amp; bubbles</span>
+        <span>TIP: Scroll, press ↑ / ↓, or click arrows to transition chapters · Wheel freely inside each project</span>
         <span>BRIAN PRENDES · YALE '29</span>
       </div>
     </div>
@@ -2059,11 +2324,12 @@
       scrollPct: 0,
       scrollVelocity: 0,
       pulse: 0,
+      introActive: true,
     };
 
     /**
-     * 1. CHAPTER ENGINE, LIQUID CURTAIN, MENU OVERLAY, KEYBOARD NAV,
-     *    SPEC LENS SWITCHER, COPY TOAST & CURSOR INTERACTIONS
+     * 1. CHAPTER ENGINE, LIQUID CURTAIN, SMART WHEEL NAVIGATION,
+     *    MENU OVERLAY, KEYBOARD NAV, SPEC LENS SWITCHER & CURSOR
      */
     (function () {
       const sections = Array.from(document.querySelectorAll('.chapter-section'));
@@ -2086,12 +2352,55 @@
       const curtainLabel = document.getElementById('curtainLabel');
       const curtainNum = document.getElementById('curtainNum');
       const curtainTitle = document.getElementById('curtainTitle');
+      const edgeCue = document.getElementById('edgeCue');
+      const edgeCueLabel = document.getElementById('edgeCueLabel');
+      const edgeCueFill = document.getElementById('edgeCueFill');
       const toast = document.getElementById('toast');
 
       let currentIdx = 0;
       let isTransitioning = false;
+      let lastTransitionEndTime = 0;
       let toastTimer = null;
       let bgWordTimer = null;
+
+      // Smart boundary-aware mouse wheel state
+      let edgeDeltaDown = 0;
+      let edgeDeltaUp = 0;
+      let lastInnerScrollTime = 0;
+      let edgeResetTimer = null;
+      const WHEEL_COOLDOWN_MS = 560;
+      const EDGE_MOMENTUM_LOCK_MS = 220;
+
+      function hideEdgeCue() {
+        edgeDeltaDown = 0;
+        edgeDeltaUp = 0;
+        if (edgeCue) edgeCue.classList.remove('is-visible');
+        if (edgeCueFill) edgeCueFill.style.transform = 'scaleX(0)';
+      }
+
+      function updateEdgeCue(label, ratio) {
+        if (!edgeCue || !edgeCueLabel || !edgeCueFill) return;
+        edgeCueLabel.textContent = label;
+        edgeCueFill.style.transform = `scaleX(${Math.max(0.08, Math.min(1, ratio)).toFixed(3)})`;
+        edgeCue.classList.add('is-visible');
+      }
+
+      // Accurate active-section lookup (immune to tall sections or observer lag)
+      function getActiveSectionIndex() {
+        const mid = window.innerHeight * 0.5;
+        let bestIdx = currentIdx;
+        let bestOverlap = -1;
+        for (let i = 0; i < sections.length; i++) {
+          const r = sections[i].getBoundingClientRect();
+          if (r.top <= mid && r.bottom >= mid) return i;
+          const overlap = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+          if (overlap > bestOverlap) {
+            bestOverlap = overlap;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
 
       function showToast(msg) {
         if (!toast) return;
@@ -2231,7 +2540,7 @@
 
       // Curved SVG liquid curtain transition between chapters
       function transitionToChapter(rawIdx) {
-        if (totalSlides === 0) return;
+        if (totalSlides === 0 || window.__lusionState.introActive) return;
         const idx = Math.max(0, Math.min(totalSlides - 1, rawIdx));
         const target = sections[idx];
         if (!target || isTransitioning) return;
@@ -2239,6 +2548,9 @@
         const targetY = target.getBoundingClientRect().top + window.scrollY;
         const nearTarget = Math.abs(window.scrollY - targetY) < 40 && idx === currentIdx;
         if (nearTarget) return;
+
+        hideEdgeCue();
+        clearTimeout(edgeResetTimer);
 
         if (menuOverlay && menuOverlay.classList.contains('is-open')) {
           setMenuOpen(false);
@@ -2253,6 +2565,7 @@
           applyChapter(idx);
           window.scrollTo({ top: targetY, behavior: 'smooth' });
           window.__lusionState.pulse = 1.0;
+          lastTransitionEndTime = performance.now();
           return;
         }
 
@@ -2273,6 +2586,7 @@
           onComplete: () => {
             curtain.style.visibility = 'hidden';
             isTransitioning = false;
+            lastTransitionEndTime = performance.now();
             if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
           },
         });
@@ -2287,7 +2601,9 @@
             const yNow = target.getBoundingClientRect().top + window.scrollY;
             document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo(0, yNow);
-            document.documentElement.style.scrollBehavior = 'smooth';
+            requestAnimationFrame(() => {
+              document.documentElement.style.scrollBehavior = 'smooth';
+            });
             window.__lusionState.pulse = 1.0;
           })
           .to(curtainLabel, { opacity: 0, y: -22, duration: 0.20, delay: 0.14, ease: 'power2.in' })
@@ -2313,6 +2629,8 @@
 
       // Keyboard chapter navigation (ArrowDown / ArrowUp / PageDown / PageUp / J / K / I / ESC)
       window.addEventListener('keydown', (e) => {
+        if (window.__lusionState.introActive) return;
+
         const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) {
           return;
@@ -2370,6 +2688,107 @@
         }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
         sections.forEach((sec) => chapterObserver.observe(sec));
       }
+
+      // Smart Boundary-Aware Mouse Wheel Handler:
+      // Allows free internal scrolling inside tall projects so nothing is clipped,
+      // and fires the exact same liquid curtain transition once the visitor reaches
+      // the top or bottom edge and scrolls into the adjacent chapter.
+      window.addEventListener('wheel', (e) => {
+        // Respect pinch-to-zoom, shortcuts, and open overlays
+        if (e.ctrlKey || e.metaKey) return;
+        const lb = document.getElementById('lightbox');
+        if (menuOverlay && menuOverlay.classList.contains('is-open')) return;
+        if (lb && !lb.classList.contains('hidden')) return;
+
+        // Allow inner scroll inside nested scrollable elements if any
+        if (e.target && e.target.closest('#menuOverlay, #lightbox')) return;
+
+        // Block drift while intro overlay or curtain animation is running
+        const now = performance.now();
+        if (window.__lusionState.introActive || isTransitioning || (now - lastTransitionEndTime < WHEEL_COOLDOWN_MS)) {
+          e.preventDefault();
+          return;
+        }
+
+        // Normalize scroll delta across wheel deltaModes (pixels, lines, pages)
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 32;
+        else if (e.deltaMode === 2) dy *= window.innerHeight;
+        if (Math.abs(dy) < 1) return;
+
+        const idx = getActiveSectionIndex();
+        const sec = sections[idx];
+        if (!sec) return;
+        if (idx !== currentIdx) applyChapter(idx);
+
+        const rect = sec.getBoundingClientRect();
+        const isTall = sec.offsetHeight > window.innerHeight + 40;
+        const canScrollDown = rect.bottom > window.innerHeight + 10;
+        const canScrollUp = rect.top < -10;
+        const threshold = isTall ? 130 : 80;
+
+        clearTimeout(edgeResetTimer);
+        edgeResetTimer = setTimeout(hideEdgeCue, 360);
+
+        if (dy > 0) {
+          edgeDeltaUp = 0;
+          // Still more project content below — scroll natively so everything is visible
+          if (canScrollDown) {
+            hideEdgeCue();
+            lastInnerScrollTime = now;
+            return;
+          }
+          // Already at bottom of final chapter
+          if (idx >= totalSlides - 1) {
+            hideEdgeCue();
+            return;
+          }
+
+          e.preventDefault();
+          const nextLabel = sections[idx + 1].dataset.label || 'Next';
+
+          // Brief momentum guard so fast trackpad flicks pause at the bottom before switching
+          if (isTall && now - lastInnerScrollTime < EDGE_MOMENTUM_LOCK_MS) {
+            updateEdgeCue(`Continue for ${nextLabel} ↓`, 0.2);
+            return;
+          }
+
+          edgeDeltaDown += Math.min(dy, 120);
+          updateEdgeCue(`${nextLabel} ↓`, edgeDeltaDown / threshold);
+
+          if (edgeDeltaDown >= threshold) {
+            transitionToChapter(idx + 1);
+          }
+        } else {
+          edgeDeltaDown = 0;
+          // Still more project content above — scroll natively back up
+          if (canScrollUp) {
+            hideEdgeCue();
+            lastInnerScrollTime = now;
+            return;
+          }
+          // Already at top of hero
+          if (idx <= 0) {
+            hideEdgeCue();
+            return;
+          }
+
+          e.preventDefault();
+          const prevLabel = sections[idx - 1].dataset.label || 'Previous';
+
+          if (isTall && now - lastInnerScrollTime < EDGE_MOMENTUM_LOCK_MS) {
+            updateEdgeCue(`Back to ${prevLabel} ↑`, 0.2);
+            return;
+          }
+
+          edgeDeltaUp += Math.min(-dy, 120);
+          updateEdgeCue(`${prevLabel} ↑`, edgeDeltaUp / threshold);
+
+          if (edgeDeltaUp >= threshold) {
+            transitionToChapter(idx - 1);
+          }
+        }
+      }, { passive: false });
 
       // Interactive Spec Ledger Lens Switcher (Full Spec / Design Tradeoff / Outcome)
       document.querySelectorAll('[data-lens-group]').forEach((group) => {
@@ -2777,6 +3196,7 @@
        * Click-to-Splash Water & Pop Bubbles (Anywhere on non-interactive background)
        */
       document.addEventListener('pointerdown', (e) => {
+        if (window.__lusionState.introActive) return;
         if (!e.target.closest('a, button, iframe, video, img')) {
           window.__lusionState.pulse = 1.0;
           if (typeof window.__triggerWaterSplash === 'function') {
@@ -2825,25 +3245,16 @@
     /**
      * 2. CLEAN IMMEDIATE HERO ENTRANCE & SCROLL-TRIGGERED CHOREOGRAPHY
      */
-    function initHeroEntranceAndScroll() {
+    let heroRevealPlayed = false;
+
+    function prepareHeroAndScrollTriggers() {
       if (typeof gsap === 'undefined') return;
       if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
-      gsap.fromTo(
-        '.hero-rule',
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.9, ease: 'power3.out' }
-      );
-      gsap.fromTo(
-        '.hero-headline',
-        { yPercent: 105, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.11, ease: 'power4.out', delay: 0.08 }
-      );
-      gsap.fromTo(
-        '.hero-stagger',
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, stagger: 0.08, ease: 'power3.out', delay: 0.22 }
-      );
+      // Hold hero elements poised behind the intro screen until the curved veil parts
+      gsap.set('.hero-rule', { scaleX: 0 });
+      gsap.set('.hero-headline', { yPercent: 105, opacity: 0 });
+      gsap.set('.hero-stagger', { y: 22, opacity: 0 });
 
       if (typeof ScrollTrigger === 'undefined') return;
 
@@ -2890,6 +3301,212 @@
           }
         );
       });
+    }
+
+    function playHeroReveal() {
+      if (heroRevealPlayed) return;
+      heroRevealPlayed = true;
+      if (typeof gsap === 'undefined') return;
+
+      gsap.to('.hero-rule', { scaleX: 1, duration: 0.92, ease: 'power3.out' });
+      gsap.to('.hero-headline', {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.92,
+        stagger: 0.11,
+        ease: 'power4.out',
+        delay: 0.06,
+      });
+      gsap.to('.hero-stagger', {
+        y: 0,
+        opacity: 1,
+        duration: 0.78,
+        stagger: 0.08,
+        ease: 'power3.out',
+        delay: 0.18,
+      });
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+
+    /**
+     * 2B. UNIQUE HARMONIC CALIBRATION INTRODUCTION SCREEN
+     *     (Settles a live oscilloscope wave while page assets load; no 0-100 counter)
+     */
+    function initIntroScreen(onReveal) {
+      const intro = document.getElementById('introScreen');
+      const bgPath = document.getElementById('introBgPath');
+      const accentPath = document.getElementById('introAccentPath');
+      const atmosphere = document.getElementById('introAtmosphere');
+      const grid = document.getElementById('introGrid');
+      const content = document.getElementById('introContent');
+      const wavePath = document.getElementById('introWavePath');
+      const waveGlow = document.getElementById('introWaveGlow');
+      const phaseWord = document.getElementById('introPhaseWord');
+      const skipBtn = document.getElementById('introSkipBtn');
+
+      if (!intro) {
+        window.__lusionState.introActive = false;
+        document.body.classList.remove('is-intro-active');
+        if (typeof onReveal === 'function') onReveal();
+        return;
+      }
+
+      let exited = false;
+      let waveLoopActive = true;
+      let phaseIdx = 0;
+      let dampingTarget = 1.0; // 1 = lively oscillation, 0.18 = calibrated equilibrium
+      let dampingCurrent = 1.0;
+      const startTime = performance.now();
+      const phases = [
+        'Drafting constraints',
+        'Calibrating fluid stage',
+        'Aligning systems',
+        'Entering portfolio',
+      ];
+
+      // Animate entrance of intro typography cleanly
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('.intro-title-part', { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out', delay: 0.08 });
+        gsap.fromTo('.intro-sub', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: 'power3.out', delay: 0.24 });
+      }
+
+      // Cycle conceptual status labels (zero numeric percentages)
+      const phaseTimer = setInterval(() => {
+        if (exited || !phaseWord) return;
+        phaseIdx = Math.min(phases.length - 1, phaseIdx + 1);
+        phaseWord.classList.add('is-swapping');
+        setTimeout(() => {
+          if (!exited && phaseWord) {
+            phaseWord.textContent = phases[phaseIdx];
+            phaseWord.classList.remove('is-swapping');
+          }
+        }, 220);
+      }, 680);
+
+      // Live harmonic wave SVG — transitions smoothly from active oscillation into calm equilibrium
+      let t = 0;
+      function drawWave() {
+        if (!waveLoopActive) return;
+        requestAnimationFrame(drawWave);
+        t += 0.065;
+        dampingCurrent += (dampingTarget - dampingCurrent) * 0.035;
+
+        const pts = [];
+        const samples = 56;
+        const xStart = 12;
+        const xEnd = 188;
+        const span = xEnd - xStart;
+
+        for (let i = 0; i <= samples; i++) {
+          const u = i / samples;
+          const env = Math.sin(u * Math.PI); // Taper cleanly to 0 at edges
+          const wave =
+            Math.sin(u * Math.PI * 5.2 - t * 2.1) * 18 +
+            Math.cos(u * Math.PI * 9.0 + t * 1.4) * 7;
+          const x = xStart + u * span;
+          const y = 100 + wave * env * dampingCurrent;
+          pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        const d = pts.join(' ');
+        if (wavePath) wavePath.setAttribute('d', d);
+        if (waveGlow) waveGlow.setAttribute('d', d);
+      }
+      drawWave();
+
+      function dismissIntro() {
+        if (exited) return;
+        exited = true;
+        clearInterval(phaseTimer);
+        clearTimeout(safetyTimer);
+        dampingTarget = 0.06;
+
+        // Guarantee page starts cleanly at the top hero
+        window.scrollTo(0, 0);
+        window.__lusionState.pulse = 0.95;
+
+        const finishCleanup = () => {
+          waveLoopActive = false;
+          window.__lusionState.introActive = false;
+          document.body.classList.remove('is-intro-active');
+          intro.style.display = 'none';
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        };
+
+        if (typeof gsap === 'undefined' || !bgPath || !accentPath) {
+          intro.style.transition = 'opacity 0.55s ease, transform 0.6s ease';
+          intro.style.opacity = '0';
+          intro.style.transform = 'translateY(-6%)';
+          if (typeof onReveal === 'function') onReveal();
+          setTimeout(finishCleanup, 580);
+          return;
+        }
+
+        const dMid1 = 'M 0 0 L 100 0 L 100 44 Q 50 96 0 44 Z';
+        const dMid2 = 'M 0 0 L 100 0 L 100 54 Q 50 100 0 54 Z';
+        const dEnd  = 'M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z';
+
+        const tl = gsap.timeline({ onComplete: finishCleanup });
+
+        tl.to([content, atmosphere, grid], {
+          opacity: 0,
+          y: -26,
+          duration: 0.36,
+          ease: 'power2.in',
+        })
+        .add(() => {
+          if (typeof onReveal === 'function') onReveal();
+          if (typeof window.__triggerWaterSplash === 'function') {
+            window.__triggerWaterSplash(window.innerWidth * 0.5, window.innerHeight * 0.68, 1.9);
+          }
+        }, '-=0.08')
+        .to(bgPath, { attr: { d: dMid1 }, duration: 0.34, ease: 'power2.in' }, '-=0.22')
+        .to(bgPath, { attr: { d: dEnd }, duration: 0.36, ease: 'power3.out' })
+        .to(accentPath, { attr: { d: dMid2 }, duration: 0.32, ease: 'power2.in' }, '-=0.58')
+        .to(accentPath, { attr: { d: dEnd }, duration: 0.40, ease: 'power3.out' }, '-=0.30');
+      }
+
+      // Allow instant entry on Skip click, clicking backdrop, or pressing Enter/Space/Escape
+      if (skipBtn) {
+        skipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dismissIntro();
+        });
+      }
+      intro.addEventListener('click', dismissIntro);
+      window.addEventListener('keydown', function onIntroKey(e) {
+        if (exited) {
+          window.removeEventListener('keydown', onIntroKey);
+          return;
+        }
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          window.removeEventListener('keydown', onIntroKey);
+          dismissIntro();
+        }
+      });
+
+      // Wait for page load + fonts + minimum scenic dwell (2.2s) before settling & parting
+      const fontsReady = document.fonts && document.fonts.ready
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      const pageReady = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+
+      Promise.all([pageReady, fontsReady]).then(() => {
+        if (exited) return;
+        dampingTarget = 0.14;
+        const elapsed = performance.now() - startTime;
+        const waitMs = Math.max(250, 2350 - elapsed);
+        setTimeout(dismissIntro, waitMs);
+      });
+
+      // Hard safety timeout so slow embeds/fonts never hold visitors back
+      const safetyTimer = setTimeout(() => {
+        dampingTarget = 0.14;
+        dismissIntro();
+      }, 3900);
     }
 
     /**
@@ -3815,14 +4432,20 @@
     function bootPortfolio() {
       if (hasBooted) return;
       hasBooted = true;
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
       initLusion3D();
-      initHeroEntranceAndScroll();
+      prepareHeroAndScrollTriggers();
+      initIntroScreen(playHeroReveal);
     }
 
-    if (document.readyState === 'complete') {
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
       bootPortfolio();
     } else {
-      window.onload = bootPortfolio;
+      window.addEventListener('DOMContentLoaded', bootPortfolio, { once: true });
+      window.addEventListener('load', bootPortfolio, { once: true });
     }
   </script>
 </body>
