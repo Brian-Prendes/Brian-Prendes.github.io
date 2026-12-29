@@ -33,221 +33,201 @@
 
   <style>
     /* =====================================================================
-       LUSION-INSPIRED VIBRANT COLOR WORLDS
-       Each discipline shifts the full canvas, lighting, ink, and pills
-       with calibrated, high-contrast studio palettes.
+       VIBRANT LUSION-INSPIRED COLOR WORLDS (8 DISCIPLINE PALETTES)
     ===================================================================== */
     :root,
     body[data-theme="hero"] {
-      --bg: #EFF1FA;
-      --bg-alt: #E2E6F7;
+      --bg: #F3F5FC;
+      --bg-alt: #E5EBFB;
       --surface: rgba(255, 255, 255, 0.78);
       --surface-solid: #FFFFFF;
-      --nav-bg: rgba(239, 241, 250, 0.72);
+      --nav-bg: rgba(255, 255, 255, 0.76);
+      --pill-bg: rgba(26, 47, 251, 0.08);
       --ink: #0B0D18;
-      --ink-soft: #3D4258;
-      --ink-muted: #6C7390;
+      --ink-soft: #3D4463;
+      --ink-muted: #6C7496;
       --accent: #1A2FFB;
       --accent-2: #FF3B5C;
       --accent-ink: #FFFFFF;
-      --line: rgba(11, 13, 24, 0.11);
-      --line-strong: rgba(26, 47, 251, 0.34);
-      --pill-bg: rgba(26, 47, 251, 0.08);
-      --shadow: 0 24px 60px -24px rgba(26, 47, 251, 0.16);
-      --glow-a: rgba(26, 47, 251, 0.14);
-      --glow-b: rgba(255, 59, 92, 0.11);
+      --line: rgba(11, 13, 24, 0.12);
+      --line-strong: rgba(26, 47, 251, 0.42);
+      --glow-a: rgba(26, 47, 251, 0.22);
+      --glow-b: rgba(255, 59, 92, 0.16);
+      --shadow: 0 24px 64px -22px rgba(15, 24, 68, 0.16);
     }
 
-    /* 01–03 Assistive Systems: Crisp Mint Lab + Electric Emerald */
     body[data-theme="assistive"] {
-      --bg: #E7FBF4;
-      --bg-alt: #D3F5E9;
-      --surface: rgba(255, 255, 255, 0.80);
+      --bg: #E8F9F2;
+      --bg-alt: #D3F2E5;
+      --surface: rgba(255, 255, 255, 0.8);
       --surface-solid: #FFFFFF;
-      --nav-bg: rgba(231, 251, 244, 0.76);
-      --ink: #06211B;
-      --ink-soft: #264E44;
-      --ink-muted: #537A70;
+      --nav-bg: rgba(244, 253, 249, 0.82);
+      --pill-bg: rgba(0, 168, 112, 0.1);
+      --ink: #06241B;
+      --ink-soft: #255346;
+      --ink-muted: #4C7C6D;
       --accent: #00A870;
-      --accent-2: #00D4C8;
+      --accent-2: #00C4B4;
       --accent-ink: #FFFFFF;
-      --line: rgba(6, 33, 27, 0.11);
-      --line-strong: rgba(0, 168, 112, 0.38);
-      --pill-bg: rgba(0, 168, 112, 0.10);
-      --shadow: 0 24px 60px -24px rgba(0, 168, 112, 0.18);
-      --glow-a: rgba(0, 212, 142, 0.18);
-      --glow-b: rgba(0, 212, 200, 0.14);
+      --line: rgba(6, 36, 27, 0.12);
+      --line-strong: rgba(0, 168, 112, 0.45);
+      --glow-a: rgba(0, 196, 140, 0.24);
+      --glow-b: rgba(0, 212, 200, 0.18);
+      --shadow: 0 24px 64px -22px rgba(0, 74, 52, 0.16);
     }
 
-    /* 04 & 07 Mechanical Hardware: Warm Studio Ivory + Hyper Vermilion */
     body[data-theme="mechanical"] {
-      --bg: #FFF1EA;
-      --bg-alt: #FFE3D4;
+      --bg: #FFF4EE;
+      --bg-alt: #FFE5D8;
       --surface: rgba(255, 255, 255, 0.82);
       --surface-solid: #FFFFFF;
-      --nav-bg: rgba(255, 241, 234, 0.76);
-      --ink: #1C0D07;
-      --ink-soft: #543427;
-      --ink-muted: #846052;
+      --nav-bg: rgba(255, 249, 245, 0.82);
+      --pill-bg: rgba(255, 61, 23, 0.1);
+      --ink: #1D0B06;
+      --ink-soft: #593226;
+      --ink-muted: #8B5C4E;
       --accent: #FF3D17;
       --accent-2: #FF9900;
       --accent-ink: #FFFFFF;
-      --line: rgba(28, 13, 7, 0.11);
-      --line-strong: rgba(255, 61, 23, 0.38);
-      --pill-bg: rgba(255, 61, 23, 0.09);
-      --shadow: 0 24px 60px -24px rgba(255, 61, 23, 0.18);
-      --glow-a: rgba(255, 61, 23, 0.16);
-      --glow-b: rgba(255, 153, 0, 0.14);
+      --line: rgba(29, 11, 6, 0.12);
+      --line-strong: rgba(255, 61, 23, 0.45);
+      --glow-a: rgba(255, 61, 23, 0.22);
+      --glow-b: rgba(255, 170, 0, 0.18);
+      --shadow: 0 24px 64px -22px rgba(120, 28, 10, 0.15);
     }
 
-    /* 05 & 06 Embedded Systems: Electric Arcade Night + Hyper Violet & Cyan */
     body[data-theme="embedded"] {
-      --bg: #0A0A18;
-      --bg-alt: #12122B;
-      --surface: rgba(20, 20, 44, 0.74);
-      --surface-solid: #15152F;
-      --nav-bg: rgba(10, 10, 24, 0.76);
-      --ink: #F5F6FF;
-      --ink-soft: #B9BFE0;
-      --ink-muted: #7C83AB;
+      --bg: #090817;
+      --bg-alt: #13102B;
+      --surface: rgba(20, 17, 43, 0.78);
+      --surface-solid: #161332;
+      --nav-bg: rgba(16, 13, 36, 0.8);
+      --pill-bg: rgba(139, 92, 246, 0.16);
+      --ink: #F6F5FF;
+      --ink-soft: #C5C2E3;
+      --ink-muted: #8B86B8;
       --accent: #8B5CF6;
       --accent-2: #00E5FF;
       --accent-ink: #FFFFFF;
-      --line: rgba(245, 246, 255, 0.12);
-      --line-strong: rgba(139, 92, 246, 0.52);
-      --pill-bg: rgba(139, 92, 246, 0.18);
-      --shadow: 0 28px 70px -22px rgba(0, 229, 255, 0.18);
-      --glow-a: rgba(139, 92, 246, 0.25);
-      --glow-b: rgba(0, 229, 255, 0.18);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(0, 229, 255, 0.45);
+      --glow-a: rgba(139, 92, 246, 0.34);
+      --glow-b: rgba(0, 229, 255, 0.22);
+      --shadow: 0 28px 72px -20px rgba(0, 0, 0, 0.65);
     }
 
-    /* 08 Community Design: Sunlit Studio Gold + Vibrant Amber & Coral */
     body[data-theme="community"] {
-      --bg: #FFF7E4;
-      --bg-alt: #FFEBBE;
-      --surface: rgba(255, 255, 255, 0.82);
+      --bg: #FFF9EB;
+      --bg-alt: #FFEFCA;
+      --surface: rgba(255, 255, 255, 0.84);
       --surface-solid: #FFFFFF;
-      --nav-bg: rgba(255, 247, 228, 0.78);
-      --ink: #1D1405;
-      --ink-soft: #594420;
-      --ink-muted: #88714A;
+      --nav-bg: rgba(255, 251, 240, 0.84);
+      --pill-bg: rgba(224, 135, 0, 0.12);
+      --ink: #241502;
+      --ink-soft: #5E421B;
+      --ink-muted: #8E6E42;
       --accent: #E08700;
       --accent-2: #FF4F5E;
       --accent-ink: #FFFFFF;
-      --line: rgba(29, 20, 5, 0.12);
-      --line-strong: rgba(224, 135, 0, 0.42);
-      --pill-bg: rgba(224, 135, 0, 0.11);
-      --shadow: 0 24px 60px -24px rgba(224, 135, 0, 0.20);
-      --glow-a: rgba(255, 184, 0, 0.22);
-      --glow-b: rgba(255, 79, 94, 0.12);
+      --line: rgba(36, 21, 2, 0.12);
+      --line-strong: rgba(224, 135, 0, 0.45);
+      --glow-a: rgba(255, 176, 0, 0.24);
+      --glow-b: rgba(255, 79, 94, 0.16);
+      --shadow: 0 24px 64px -22px rgba(120, 72, 0, 0.16);
     }
 
-    /* 09 Quantitative Research: Deep Cobalt Matrix + Electric Sky */
     body[data-theme="research"] {
-      --bg: #081229;
-      --bg-alt: #0E1D42;
-      --surface: rgba(16, 30, 66, 0.74);
-      --surface-solid: #112046;
-      --nav-bg: rgba(8, 18, 41, 0.78);
-      --ink: #F2F7FF;
-      --ink-soft: #B5CBEF;
-      --ink-muted: #7693C4;
+      --bg: #07132B;
+      --bg-alt: #0C1F45;
+      --surface: rgba(13, 30, 64, 0.78);
+      --surface-solid: #10244D;
+      --nav-bg: rgba(9, 22, 49, 0.82);
+      --pill-bg: rgba(56, 189, 248, 0.15);
+      --ink: #EFF7FF;
+      --ink-soft: #BDD6F2;
+      --ink-muted: #7CA2CC;
       --accent: #38BDF8;
       --accent-2: #3B82F6;
-      --accent-ink: #051126;
-      --line: rgba(242, 247, 255, 0.13);
+      --accent-ink: #061329;
+      --line: rgba(224, 242, 254, 0.14);
       --line-strong: rgba(56, 189, 248, 0.48);
-      --pill-bg: rgba(56, 189, 248, 0.14);
-      --shadow: 0 28px 70px -22px rgba(56, 189, 248, 0.20);
-      --glow-a: rgba(59, 130, 246, 0.26);
-      --glow-b: rgba(56, 189, 248, 0.20);
+      --glow-a: rgba(56, 189, 248, 0.28);
+      --glow-b: rgba(59, 130, 246, 0.26);
+      --shadow: 0 28px 72px -20px rgba(0, 8, 28, 0.65);
     }
 
-    /* 10 Engineering Approach: Studio Alabaster + Electric Blue & Magenta */
     body[data-theme="philosophy"] {
-      --bg: #F2F3FB;
-      --bg-alt: #E5E7F8;
-      --surface: rgba(255, 255, 255, 0.84);
+      --bg: #F9F4FA;
+      --bg-alt: #F0E6F7;
+      --surface: rgba(255, 255, 255, 0.82);
       --surface-solid: #FFFFFF;
-      --nav-bg: rgba(242, 243, 251, 0.78);
-      --ink: #0B0D18;
-      --ink-soft: #3D4258;
-      --ink-muted: #6C7390;
-      --accent: #1A2FFB;
-      --accent-2: #EC4899;
+      --nav-bg: rgba(252, 248, 254, 0.82);
+      --pill-bg: rgba(236, 72, 153, 0.1);
+      --ink: #150A1B;
+      --ink-soft: #4F3A5C;
+      --ink-muted: #826A91;
+      --accent: #EC4899;
+      --accent-2: #1A2FFB;
       --accent-ink: #FFFFFF;
-      --line: rgba(11, 13, 24, 0.11);
-      --line-strong: rgba(26, 47, 251, 0.35);
-      --pill-bg: rgba(26, 47, 251, 0.08);
-      --shadow: 0 24px 60px -24px rgba(26, 47, 251, 0.15);
-      --glow-a: rgba(26, 47, 251, 0.15);
-      --glow-b: rgba(236, 72, 153, 0.14);
+      --line: rgba(21, 10, 27, 0.12);
+      --line-strong: rgba(236, 72, 153, 0.45);
+      --glow-a: rgba(236, 72, 153, 0.22);
+      --glow-b: rgba(26, 47, 251, 0.16);
+      --shadow: 0 24px 64px -22px rgba(72, 16, 68, 0.14);
     }
 
-    /* 11 Closing Connect: Full-Bleed Iconic Lusion Electric Blue */
     body[data-theme="connect"] {
       --bg: #1A2FFB;
-      --bg-alt: #1324D4;
+      --bg-alt: #1020C9;
       --surface: rgba(255, 255, 255, 0.12);
-      --surface-solid: #1E34FF;
-      --nav-bg: rgba(26, 47, 251, 0.72);
+      --surface-solid: #1628E0;
+      --nav-bg: rgba(16, 32, 201, 0.72);
+      --pill-bg: rgba(226, 255, 59, 0.18);
       --ink: #FFFFFF;
-      --ink-soft: rgba(255, 255, 255, 0.84);
+      --ink-soft: rgba(255, 255, 255, 0.82);
       --ink-muted: rgba(255, 255, 255, 0.62);
       --accent: #E2FF3B;
       --accent-2: #00F5D4;
       --accent-ink: #0B0D18;
-      --line: rgba(255, 255, 255, 0.22);
+      --line: rgba(255, 255, 255, 0.24);
       --line-strong: rgba(226, 255, 59, 0.65);
-      --pill-bg: rgba(255, 255, 255, 0.16);
-      --shadow: 0 28px 70px -22px rgba(7, 15, 110, 0.38);
-      --glow-a: rgba(226, 255, 59, 0.22);
-      --glow-b: rgba(0, 245, 212, 0.22);
+      --glow-a: rgba(226, 255, 59, 0.28);
+      --glow-b: rgba(0, 245, 212, 0.24);
+      --shadow: 0 28px 72px -20px rgba(7, 13, 84, 0.48);
     }
 
     /* =====================================================================
-       BASE RESET & SMOOTH ENVIRONMENT INTERPOLATION
+       BASE RESET & SMOOTH DOCUMENT FLOW
     ===================================================================== */
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
-      overflow-x: clip;
-      background-color: #EFF1FA;
+      background-color: #F3F5FC;
     }
 
     body {
       margin: 0;
       background-color: var(--bg);
       color: var(--ink);
-      transition: background-color 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  color 0.6s ease;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: var(--line-strong);
-      border-radius: 999px;
+      transition: background-color 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.65s ease;
     }
 
     /* =====================================================================
-       FIXED 3D WEBGL STAGE + AMBIENT CHROMATIC BLOOM BACKDROP
+       FIXED 3D WEBGL STAGE + DEFINED STUDIO ARCHITECTURAL BACKDROP
     ===================================================================== */
     #lusion-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
     }
 
@@ -257,9 +237,56 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(62vw 62vh at 82% 24%, var(--glow-a), transparent 68%),
-        radial-gradient(54vw 54vh at 14% 82%, var(--glow-b), transparent 68%);
+        radial-gradient(58vw 58vh at 80% 24%, var(--glow-a), transparent 64%),
+        radial-gradient(52vw 52vh at 14% 80%, var(--glow-b), transparent 64%),
+        linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
       transition: background 0.9s ease;
+    }
+
+    /* Crisp architectural drafting grid with radial depth falloff */
+    .studio-grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.12) 100%);
+      mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.12) 100%);
+      opacity: 0.65;
+    }
+
+    /* Subtle analog surface grain for tactile print/hardware definition */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Giant kinetic architectural backdrop wordmark */
+    .bg-chapter-word {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(7rem, 22vw, 24rem);
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--line);
+      opacity: 0.55;
+      user-select: none;
+      transition: -webkit-text-stroke-color 0.7s ease, opacity 0.4s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     main, header, aside {
@@ -268,26 +295,8 @@
     }
 
     /* =====================================================================
-       OPENING PRELOADER & CURVED SVG LIQUID TRANSITION CURTAIN
+       CURVED SVG LIQUID TRANSITION CURTAIN
     ===================================================================== */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      pointer-events: all;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      overflow: hidden;
-    }
-    #preloader svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
     #liquidCurtain {
       position: fixed;
       inset: 0;
@@ -311,6 +320,30 @@
       color: #FFFFFF;
       opacity: 0;
       transform: translateY(24px);
+    }
+
+    /* Masked typography & precision hero hairline rule */
+    .split-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .split-inner {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .hero-rule {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--line) 45%, transparent 100%);
+      transform-origin: left center;
+    }
+
+    .velocity-skew {
+      transition: transform 0.16s ease-out;
+      will-change: transform;
     }
 
     /* =====================================================================
@@ -399,16 +432,31 @@
     }
 
     /* =====================================================================
-       CUSTOM MAGNETIC CURSOR PILL (Desktop fine pointers only — native cursor kept!)
+       TACTILE PRECISION CURSOR SYSTEM (Desktop fine pointers — native cursor kept!)
     ===================================================================== */
+    #cursorDot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 106;
+      pointer-events: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.4s ease;
+    }
+
     #cursorOrb {
       position: fixed;
       top: 0;
       left: 0;
       z-index: 105;
       pointer-events: none;
-      width: 18px;
-      height: 18px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 1.5px solid var(--accent);
       background: transparent;
@@ -422,23 +470,49 @@
       text-transform: uppercase;
       color: var(--accent-ink);
       transform: translate(-50%, -50%);
-      transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-                  height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.28s ease,
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.26s ease,
                   border-color 0.35s ease,
-                  opacity 0.25s ease;
+                  opacity 0.22s ease;
     }
     @media (hover: hover) and (pointer: fine) {
+      #cursorDot,
       #cursorOrb { display: flex; }
     }
     #cursorOrb.is-labeled {
-      width: 68px;
-      height: 30px;
+      width: 74px;
+      height: 32px;
       background: var(--accent);
       border-color: var(--accent);
+      box-shadow: 0 8px 24px -6px var(--glow-a);
     }
-    #cursorOrb.is-hidden {
+    #cursorOrb.is-pressed {
+      width: 22px;
+      height: 22px;
+    }
+    #cursorOrb.is-hidden,
+    #cursorDot.is-hidden {
       opacity: 0;
+    }
+
+    /* Expanding tactile ring spawned on click */
+    .cursor-ripple {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 104;
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      transform: translate(-50%, -50%) scale(1);
+      animation: rippleOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
     }
 
     /* =====================================================================
@@ -493,20 +567,6 @@
       background: var(--accent);
       color: var(--accent-ink);
     }
-
-    /* Equalizer bars */
-    @keyframes eqPulse {
-      0%, 100% { transform: scaleY(0.28); }
-      50% { transform: scaleY(1); }
-    }
-    .eq-bar {
-      transform-origin: bottom center;
-      transform: scaleY(0.28);
-    }
-    .is-playing .eq-1 { animation: eqPulse 0.72s ease-in-out infinite; }
-    .is-playing .eq-2 { animation: eqPulse 0.58s ease-in-out 0.14s infinite; }
-    .is-playing .eq-3 { animation: eqPulse 0.84s ease-in-out 0.28s infinite; }
-    .is-playing .eq-4 { animation: eqPulse 0.64s ease-in-out 0.1s infinite; }
 
     /* =====================================================================
        FLOATING BOTTOM TELEMETRY DOCK & RIGHT CHAPTER RAIL
@@ -629,35 +689,36 @@
       flex-direction: column;
       justify-content: center;
     }
-    @media (min-width: 1180px) {
-      .chapter-section {
-        padding: 7.5rem 7.5vw 6.5rem 5.5vw;
-      }
-    }
 
-    /* Masked Split-Line Typography */
-    .split-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 0.08em;
-      margin-bottom: -0.08em;
-    }
-    .split-inner {
-      display: inline-block;
-      will-change: transform, opacity;
-    }
-
-    /* Sculptural Frosted Studio Dossier Panel */
+    /* Sculptural Frosted Studio Dossier Panel with tactile cursor spotlight */
     .studio-panel {
+      position: relative;
       background: var(--surface);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--line);
       border-radius: 28px;
       box-shadow: var(--shadow);
+      overflow: hidden;
       transition: background-color 0.75s ease,
                   border-color 0.65s ease,
                   box-shadow 0.65s ease;
+    }
+    .studio-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--glow-a), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .studio-panel:hover::before {
+      opacity: 0.75;
+    }
+    .studio-panel > * {
+      position: relative;
+      z-index: 1;
     }
 
     /* Interactive Spec Rows + Sliding Lens Tabs */
@@ -815,66 +876,49 @@
       padding: 2.4rem 2.1rem;
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
                   border-color 0.4s ease,
                   box-shadow 0.4s ease;
-    }
-    .thought-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--card-accent, var(--accent));
     }
     .thought-card::after {
       content: '';
       position: absolute;
-      inset: 0 0 auto 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 4px;
       background: var(--card-accent, var(--accent));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0.85;
     }
-    .thought-card:hover::after {
-      transform: scaleX(1);
-    }
-
-    /* Scroll Velocity Subtle Skew Wrapper */
-    .velocity-skew {
-      will-change: transform;
+    .thought-card:hover {
+      border-color: var(--card-accent, var(--accent));
     }
   </style>
 </head>
 <body data-theme="hero" class="font-sans">
 
   <!-- =========================================================
-       AMBIENT CHROMATIC BLOOM + INTERACTIVE 3D SCULPTURAL CANVAS
+       ARCHITECTURAL BACKDROP + STUDIO-LIT 3D SCULPTURAL CANVAS
   ========================================================== -->
   <div class="ambient-bloom" aria-hidden="true"></div>
+  <div class="studio-grid-bg" aria-hidden="true"></div>
+  <div id="bgChapterWord" class="bg-chapter-word" aria-hidden="true">SYSTEMS</div>
   <canvas id="lusion-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
 
   <!-- =========================================================
-       CUSTOM MAGNETIC CURSOR ORB (Desktop only)
+       TACTILE PRECISION CURSOR (Desktop only)
   ========================================================== -->
+  <div id="cursorDot" aria-hidden="true"></div>
   <div id="cursorOrb" aria-hidden="true"><span id="cursorText"></span></div>
 
   <!-- =========================================================
-       LUSION-STYLE OPENING CURVED PRELOADER
-  ========================================================== -->
-  <div id="preloader" aria-hidden="true">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path id="preloaderPath" fill="#1A2FFB" d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"></path>
-    </svg>
-    <div id="preloaderContent" class="relative z-10 text-center px-6">
-      <div class="font-mono text-[11px] uppercase tracking-[0.28em] opacity-75 mb-3">Brian Prendes · Portfolio</div>
-      <div id="preloaderCount" class="font-sans font-extrabold text-6xl sm:text-8xl tracking-[-0.05em] tabular-nums">000</div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       CURVED SVG LIQUID CURTAIN FOR CHAPTER JUMPS
+       CURVED SVG LIQUID CURTAIN FOR CHAPTER JUMPS & ARROW KEYS
   ========================================================== -->
   <div id="liquidCurtain" aria-hidden="true">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path id="curtainPath" fill="#1A2FFB" d="M 0 100 Q 50 100 100 100 L 100 100 L 0 100 Z"></path>
+      <path id="curtainPath" fill="#1A2FFB" d="M 0 100 Q 50 100 100 100 L 100 100 Q 50 100 0 100 Z"></path>
     </svg>
     <div id="curtainLabel" class="curtain-label px-6">
       <div id="curtainNum" class="font-mono text-xs uppercase tracking-[0.26em] opacity-80 mb-2">01 // ASSISTIVE</div>
@@ -903,18 +947,8 @@
         <a href="#philosophy" data-nav="philosophy" data-jump="10" data-cursor="JUMP" class="nav-item-link">Approach</a>
       </nav>
 
-      <!-- Right Controls: Sound Equalizer + Full-Screen Menu Pill -->
+      <!-- Right Controls: Full-Screen Menu Pill -->
       <div class="flex items-center gap-2">
-        <button id="soundToggle" type="button" aria-pressed="false" data-cursor="AUDIO" class="glass-pill h-10 px-3.5 flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] cursor-pointer" style="color: var(--ink);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 18 14" fill="currentColor" aria-hidden="true" style="color: var(--accent);">
-            <rect class="eq-bar eq-1" x="1" y="2" width="2.5" height="10" rx="1.2"></rect>
-            <rect class="eq-bar eq-2" x="5.5" y="2" width="2.5" height="10" rx="1.2"></rect>
-            <rect class="eq-bar eq-3" x="10" y="2" width="2.5" height="10" rx="1.2"></rect>
-            <rect class="eq-bar eq-4" x="14.5" y="2" width="2.5" height="10" rx="1.2"></rect>
-          </svg>
-          <span id="soundText" class="hidden sm:inline">Sound</span>
-        </button>
-
         <button id="menuToggleBtn" type="button" aria-expanded="false" data-cursor="MENU" class="lusion-btn lusion-btn--primary !py-2.5 !px-4 !text-[11px]">
           <span class="btn-dot"></span>
           <span class="btn-roll">
@@ -946,7 +980,7 @@
       </div>
 
       <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-white/60">
-        <span>TIP: Click anywhere on the background to pulse the 3D field · Keys J / K step chapters</span>
+        <span>TIP: Use ↑ / ↓ arrow keys to transition chapters · Click background to pulse 3D sculpture</span>
         <span>BRIAN PRENDES · YALE '29</span>
       </div>
     </div>
@@ -984,14 +1018,23 @@
     <!-- =======================================================
          00 · HERO (ELECTRIC STUDIO ALABASTER + ULTRAMARINE)
     ======================================================== -->
-    <section id="hero-section" class="chapter-section justify-between pt-28 pb-20" data-slide="0" data-theme="hero" data-label="Overview" data-discipline="Yale Physics & Mech E" data-curtain="#1A2FFB" data-swatch="#1A2FFB">
+    <section id="hero-section" class="chapter-section justify-between pt-28 pb-20" data-slide="0" data-theme="hero" data-label="Overview" data-discipline="Yale Physics & Mech E" data-curtain="#1A2FFB" data-swatch="#1A2FFB" data-word="SYSTEMS">
       <div class="max-w-[1340px] w-full mx-auto my-auto">
-        <div class="hero-stagger inline-flex items-center gap-3 px-4 py-2 rounded-full mb-7 glass-pill">
-          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
-          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em]" style="color: var(--ink-soft);">
-            BS Physics &amp; Mechanical Engineering · Yale University
-          </span>
+        <div class="hero-stagger flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-pill">
+            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
+            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.2em]" style="color: var(--ink-soft);">
+              BS Physics &amp; Mechanical Engineering · Yale University
+            </span>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]" style="color: var(--ink-muted);">
+            <span class="px-2 py-0.5 rounded border text-[10px]" style="border-color: var(--line);">↑</span>
+            <span class="px-2 py-0.5 rounded border text-[10px]" style="border-color: var(--line);">↓</span>
+            <span>Arrow keys glide chapters</span>
+          </div>
         </div>
+
+        <div class="hero-rule mb-8"></div>
 
         <h1 class="font-sans font-extrabold tracking-[-0.045em] leading-[0.92] text-[clamp(3.1rem,8.4vw,7.8rem)] mb-8" style="color: var(--ink);">
           <span class="split-mask"><span class="split-inner hero-headline">Physical Systems,</span></span>
@@ -1033,25 +1076,25 @@
             <div class="studio-panel p-5 sm:p-6">
               <div class="flex items-center justify-between mb-4 font-mono text-[10px] uppercase tracking-[0.2em]" style="color: var(--ink-muted);">
                 <span>Jump by Discipline</span>
-                <span>Click canvas to pulse 3D</span>
+                <span>Press ↓ or Click to Transition</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <a href="#arm-project" data-jump="1" data-cursor="JUMP" class="group p-3 rounded-2xl border transition-all hover:-translate-y-1 no-underline" style="border-color: var(--line); background: var(--surface-solid);">
+                <a href="#arm-project" data-jump="1" data-cursor="JUMP" class="tilt-card group p-3 rounded-2xl border transition-all no-underline" style="border-color: var(--line); background: var(--surface-solid);">
                   <span class="block w-3 h-3 rounded-full mb-3 bg-[#00A870]"></span>
                   <div class="font-mono text-[10px]" style="color: var(--ink-muted);">01–03</div>
                   <div class="font-sans font-bold text-xs mt-0.5" style="color: var(--ink);">Assistive →</div>
                 </a>
-                <a href="#safe-slicer" data-jump="4" data-cursor="JUMP" class="group p-3 rounded-2xl border transition-all hover:-translate-y-1 no-underline" style="border-color: var(--line); background: var(--surface-solid);">
+                <a href="#safe-slicer" data-jump="4" data-cursor="JUMP" class="tilt-card group p-3 rounded-2xl border transition-all no-underline" style="border-color: var(--line); background: var(--surface-solid);">
                   <span class="block w-3 h-3 rounded-full mb-3 bg-[#FF3D17]"></span>
                   <div class="font-mono text-[10px]" style="color: var(--ink-muted);">04 &amp; 07</div>
                   <div class="font-sans font-bold text-xs mt-0.5" style="color: var(--ink);">Mechanical →</div>
                 </a>
-                <a href="#vega" data-jump="5" data-cursor="JUMP" class="group p-3 rounded-2xl border transition-all hover:-translate-y-1 no-underline" style="border-color: var(--line); background: var(--surface-solid);">
+                <a href="#vega" data-jump="5" data-cursor="JUMP" class="tilt-card group p-3 rounded-2xl border transition-all no-underline" style="border-color: var(--line); background: var(--surface-solid);">
                   <span class="block w-3 h-3 rounded-full mb-3 bg-[#8B5CF6]"></span>
                   <div class="font-mono text-[10px]" style="color: var(--ink-muted);">05–06</div>
                   <div class="font-sans font-bold text-xs mt-0.5" style="color: var(--ink);">Embedded →</div>
                 </a>
-                <a href="#research" data-jump="9" data-cursor="JUMP" class="group p-3 rounded-2xl border transition-all hover:-translate-y-1 no-underline" style="border-color: var(--line); background: var(--surface-solid);">
+                <a href="#research" data-jump="9" data-cursor="JUMP" class="tilt-card group p-3 rounded-2xl border transition-all no-underline" style="border-color: var(--line); background: var(--surface-solid);">
                   <span class="block w-3 h-3 rounded-full mb-3 bg-[#38BDF8]"></span>
                   <div class="font-mono text-[10px]" style="color: var(--ink-muted);">08–09</div>
                   <div class="font-sans font-bold text-xs mt-0.5" style="color: var(--ink);">More Work →</div>
@@ -1066,7 +1109,7 @@
     <!-- =======================================================
          01 · PEDIATRIC PROSTHETIC ARM (ASSISTIVE · MINT & EMERALD)
     ======================================================== -->
-    <section id="arm-project" class="chapter-section" data-slide="1" data-nav="assistive" data-theme="assistive" data-label="Pediatric Prosthetic Arm" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870">
+    <section id="arm-project" class="chapter-section" data-slide="1" data-nav="assistive" data-theme="assistive" data-label="Pediatric Prosthetic Arm" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870" data-word="ASSISTIVE">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1145,7 +1188,7 @@
     <!-- =======================================================
          02 · WHEELCHAIR SCALE SYSTEM (ASSISTIVE)
     ======================================================== -->
-    <section id="wheelchair-scale" class="chapter-section" data-slide="2" data-nav="assistive" data-theme="assistive" data-label="Wheelchair Scale System" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870">
+    <section id="wheelchair-scale" class="chapter-section" data-slide="2" data-nav="assistive" data-theme="assistive" data-label="Wheelchair Scale System" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870" data-word="MOBILITY">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1221,7 +1264,7 @@
     <!-- =======================================================
          03 · REHABILITATION GLOVE (ASSISTIVE)
     ======================================================== -->
-    <section id="glove-project" class="chapter-section" data-slide="3" data-nav="assistive" data-theme="assistive" data-label="Rehabilitation Glove" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870">
+    <section id="glove-project" class="chapter-section" data-slide="3" data-nav="assistive" data-theme="assistive" data-label="Rehabilitation Glove" data-discipline="Assistive Systems" data-curtain="#00A870" data-swatch="#00A870" data-word="TACTILE">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1297,7 +1340,7 @@
     <!-- =======================================================
          04 · SAFE-SLICER (MECHANICAL HARDWARE · HYPER VERMILION)
     ======================================================== -->
-    <section id="safe-slicer" class="chapter-section" data-slide="4" data-nav="mechanical" data-theme="mechanical" data-label="Safe-Slicer" data-discipline="Mechanical Hardware" data-curtain="#FF3D17" data-swatch="#FF3D17">
+    <section id="safe-slicer" class="chapter-section" data-slide="4" data-nav="mechanical" data-theme="mechanical" data-label="Safe-Slicer" data-discipline="Mechanical Hardware" data-curtain="#FF3D17" data-swatch="#FF3D17" data-word="KINEMATICS">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1383,7 +1426,7 @@
     <!-- =======================================================
          05 · V.E.G.A. COMPANION (EMBEDDED · ELECTRIC VIOLET & CYAN)
     ======================================================== -->
-    <section id="vega" class="chapter-section" data-slide="5" data-nav="embedded" data-theme="embedded" data-label="V.E.G.A. Companion" data-discipline="Embedded Systems" data-curtain="#8B5CF6" data-swatch="#8B5CF6">
+    <section id="vega" class="chapter-section" data-slide="5" data-nav="embedded" data-theme="embedded" data-label="V.E.G.A. Companion" data-discipline="Embedded Systems" data-curtain="#8B5CF6" data-swatch="#8B5CF6" data-word="EMBEDDED">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1487,7 +1530,7 @@
     <!-- =======================================================
          06 · SCREWLESS PONG CONSOLE (EMBEDDED)
     ======================================================== -->
-    <section id="pong" class="chapter-section" data-slide="6" data-nav="embedded" data-theme="embedded" data-label="Screwless Pong Console" data-discipline="Embedded Systems" data-curtain="#8B5CF6" data-swatch="#8B5CF6">
+    <section id="pong" class="chapter-section" data-slide="6" data-nav="embedded" data-theme="embedded" data-label="Screwless Pong Console" data-discipline="Embedded Systems" data-curtain="#8B5CF6" data-swatch="#8B5CF6" data-word="ASSEMBLY">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1570,7 +1613,7 @@
     <!-- =======================================================
          07 · ENGINE HOLDER (MECHANICAL HARDWARE · VERMILION)
     ======================================================== -->
-    <section id="engine-holder" class="chapter-section" data-slide="7" data-nav="mechanical" data-theme="mechanical" data-label="Engine Holder" data-discipline="Mechanical Hardware" data-curtain="#FF3D17" data-swatch="#FF3D17">
+    <section id="engine-holder" class="chapter-section" data-slide="7" data-nav="mechanical" data-theme="mechanical" data-label="Engine Holder" data-discipline="Mechanical Hardware" data-curtain="#FF3D17" data-swatch="#FF3D17" data-word="FIXTURING">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1620,7 +1663,7 @@
     <!-- =======================================================
          08 · THE DRUM PROJECT (COMMUNITY · SUNLIT MARIGOLD)
     ======================================================== -->
-    <section id="drum-project" class="chapter-section" data-slide="8" data-nav="community" data-theme="community" data-label="The Drum Project" data-discipline="Community Design" data-curtain="#E08700" data-swatch="#E08700">
+    <section id="drum-project" class="chapter-section" data-slide="8" data-nav="community" data-theme="community" data-label="The Drum Project" data-discipline="Community Design" data-curtain="#E08700" data-swatch="#E08700" data-word="COMMUNITY">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1686,7 +1729,7 @@
     <!-- =======================================================
          09 · QUANTITATIVE RESEARCH (DEEP COBALT + ELECTRIC SKY)
     ======================================================== -->
-    <section id="research" class="chapter-section" data-slide="9" data-nav="research" data-theme="research" data-label="Markov Chain Research" data-discipline="Quantitative Research" data-curtain="#2563EB" data-swatch="#38BDF8">
+    <section id="research" class="chapter-section" data-slide="9" data-nav="research" data-theme="research" data-label="Markov Chain Research" data-discipline="Quantitative Research" data-curtain="#2563EB" data-swatch="#38BDF8" data-word="STOCHASTIC">
       <div class="max-w-[1340px] w-full mx-auto velocity-skew">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1761,7 +1804,7 @@
     <!-- =======================================================
          10 · HOW I THINK (VIBRANT STUDIO PRINCIPLES)
     ======================================================== -->
-    <section id="philosophy" class="chapter-section" data-slide="10" data-nav="philosophy" data-theme="philosophy" data-label="How I Think" data-discipline="Approach" data-curtain="#1A2FFB" data-swatch="#EC4899">
+    <section id="philosophy" class="chapter-section" data-slide="10" data-nav="philosophy" data-theme="philosophy" data-label="How I Think" data-discipline="Approach" data-curtain="#EC4899" data-swatch="#EC4899" data-word="PRINCIPLES">
       <div class="max-w-[1340px] w-full mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.16em]" style="background: var(--accent); color: var(--accent-ink);">
@@ -1777,7 +1820,7 @@
         </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <article class="thought-card reveal-card" style="--card-accent: #1A2FFB;">
+          <article class="thought-card tilt-card reveal-card" style="--card-accent: #1A2FFB;">
             <div class="font-serif italic text-7xl leading-none mb-6 text-[#1A2FFB]">I</div>
             <h3 class="font-sans font-extrabold text-xl sm:text-2xl tracking-[-0.025em] mb-4" style="color: var(--ink);">
               Constraints Are the Brief
@@ -1787,7 +1830,7 @@
             </p>
           </article>
 
-          <article class="thought-card reveal-card" style="--card-accent: #00A870;">
+          <article class="thought-card tilt-card reveal-card" style="--card-accent: #00A870;">
             <div class="font-serif italic text-7xl leading-none mb-6 text-[#00A870]">II</div>
             <h3 class="font-sans font-extrabold text-xl sm:text-2xl tracking-[-0.025em] mb-4" style="color: var(--ink);">
               User Defines the System
@@ -1797,7 +1840,7 @@
             </p>
           </article>
 
-          <article class="thought-card reveal-card" style="--card-accent: #FF3D17;">
+          <article class="thought-card tilt-card reveal-card" style="--card-accent: #FF3D17;">
             <div class="font-serif italic text-7xl leading-none mb-6 text-[#FF3D17]">III</div>
             <h3 class="font-sans font-extrabold text-xl sm:text-2xl tracking-[-0.025em] mb-4" style="color: var(--ink);">
               Mechanics Before Electronics
@@ -1813,7 +1856,7 @@
     <!-- =======================================================
          11 · CONNECT (ICONIC FULL-BLEED ELECTRIC LUSION BLUE)
     ======================================================== -->
-    <footer id="footer" class="chapter-section min-h-[85vh] justify-between pb-24" data-slide="11" data-theme="connect" data-label="Connect" data-discipline="Contact" data-curtain="#1A2FFB" data-swatch="#E2FF3B">
+    <footer id="footer" class="chapter-section min-h-[85vh] justify-between pb-24" data-slide="11" data-theme="connect" data-label="Connect" data-discipline="Contact" data-curtain="#1A2FFB" data-swatch="#E2FF3B" data-word="CONNECT">
       <div class="max-w-[1340px] w-full mx-auto my-auto">
         <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.18em] mb-8" style="background: var(--pill-bg); color: var(--accent);">
           <span>11</span>
@@ -1917,6 +1960,7 @@
       const dockPct = document.getElementById('dockPct');
       const dockPrev = document.getElementById('dockPrev');
       const dockNext = document.getElementById('dockNext');
+      const bgChapterWord = document.getElementById('bgChapterWord');
 
       const curtain = document.getElementById('liquidCurtain');
       const curtainPath = document.getElementById('curtainPath');
@@ -1982,7 +2026,6 @@
       });
 
       function mixDarkTint(hex) {
-        // Maps bright discipline swatch to a rich dark studio menu tint
         const map = {
           '#1A2FFB': '#0B1038',
           '#00A870': '#06211A',
@@ -1997,9 +2040,9 @@
       }
 
       /**
-       * 2. CURVED SVG LIQUID CURTAIN TRANSITION (Lusion Signature!)
-       * Sweeps an elastic curved bezier wave over the viewport, swaps scroll position cleanly,
-       * then peels away with matching inverse curvature.
+       * 2. CURVED SVG LIQUID CURTAIN TRANSITION (Lusion Signature)
+       * Sweeps an elastic curved bezier wave across the viewport, lands cleanly on the
+       * target chapter, and peels upward with matching curvature.
        */
       function transitionToChapter(idx) {
         const target = sections[idx];
@@ -2024,16 +2067,17 @@
         curtainNum.textContent = `${num} // ${discipline}`;
         curtainTitle.textContent = label;
 
-        const dStart = 'M 0 100 Q 50 100 100 100 L 100 100 L 0 100 Z';
-        const dCurveIn = 'M 0 100 Q 50 48 100 100 L 100 100 L 0 100 Z';
-        const dFull = 'M 0 0 Q 50 0 100 0 L 100 100 L 0 100 Z';
-        const dCurveOut = 'M 0 0 Q 50 46 100 0 L 100 0 L 0 0 Z';
-        const dEnd = 'M 0 0 Q 50 0 100 0 L 100 0 L 0 0 Z';
+        const dStart    = 'M 0 100 Q 50 100 100 100 L 100 100 Q 50 100 0 100 Z';
+        const dCurveIn  = 'M 0 68 Q 50 14 100 68 L 100 100 Q 50 100 0 100 Z';
+        const dFull     = 'M 0 0 Q 50 0 100 0 L 100 100 Q 50 100 0 100 Z';
+        const dCurveOut = 'M 0 0 Q 50 0 100 0 L 100 32 Q 50 86 0 32 Z';
+        const dEnd      = 'M 0 0 Q 50 0 100 0 L 100 0 Q 50 0 0 0 Z';
 
         const tl = gsap.timeline({
           onComplete: () => {
             curtain.style.visibility = 'hidden';
             isTransitioning = false;
+            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
           },
         });
 
@@ -2042,18 +2086,19 @@
         tl.set(curtainPath, { attr: { d: dStart } })
           .set(curtainLabel, { opacity: 0, y: 26 })
           .to(curtainPath, { attr: { d: dCurveIn }, duration: 0.24, ease: 'power2.in' })
-          .to(curtainPath, { attr: { d: dFull }, duration: 0.32, ease: 'power3.out' })
-          .to(curtainLabel, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, '-=0.14')
+          .to(curtainPath, { attr: { d: dFull }, duration: 0.30, ease: 'power3.out' })
+          .to(curtainLabel, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, '-=0.14')
           .add(() => {
             applyChapter(idx);
+            const targetY = target.getBoundingClientRect().top + window.scrollY;
             document.documentElement.style.scrollBehavior = 'auto';
-            window.scrollTo(0, target.offsetTop);
+            window.scrollTo(0, targetY);
             document.documentElement.style.scrollBehavior = 'smooth';
             window.__lusionState.pulse = 1.0;
           })
-          .to(curtainLabel, { opacity: 0, y: -22, duration: 0.22, delay: 0.14, ease: 'power2.in' })
-          .to(curtainPath, { attr: { d: dCurveOut }, duration: 0.30, ease: 'power2.in' }, '-=0.06')
-          .to(curtainPath, { attr: { d: dEnd }, duration: 0.24, ease: 'power3.out' });
+          .to(curtainLabel, { opacity: 0, y: -22, duration: 0.20, delay: 0.14, ease: 'power2.in' })
+          .to(curtainPath, { attr: { d: dCurveOut }, duration: 0.28, ease: 'power2.in' }, '-=0.06')
+          .to(curtainPath, { attr: { d: dEnd }, duration: 0.22, ease: 'power3.out' });
       }
 
       document.querySelectorAll('[data-jump]').forEach((el) => {
@@ -2068,15 +2113,15 @@
 
       dockPrev.addEventListener('click', () => {
         const prev = Math.max(0, activeIdx - 1);
-        sections[prev].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (prev !== activeIdx) transitionToChapter(prev);
       });
       dockNext.addEventListener('click', () => {
         const next = Math.min(sections.length - 1, activeIdx + 1);
-        sections[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (next !== activeIdx) transitionToChapter(next);
       });
 
       /**
-       * 3. APPLY ACTIVE CHAPTER THEME + TELEMETRY + RAIL
+       * 3. APPLY ACTIVE CHAPTER THEME + TELEMETRY + RAIL + BACKDROP WORD
        */
       function applyChapter(idx) {
         activeIdx = idx;
@@ -2092,6 +2137,10 @@
 
         dockNum.textContent = String(idx).padStart(2, '0');
         dockTitle.textContent = sec.dataset.label || 'Overview';
+
+        if (bgChapterWord && sec.dataset.word) {
+          bgChapterWord.textContent = sec.dataset.word;
+        }
 
         railNodes.forEach((n, i) => n.classList.toggle('is-active', i === idx));
         navLinks.forEach((l) => l.classList.toggle('is-active', Boolean(navKey && l.dataset.nav === navKey)));
@@ -2115,42 +2164,40 @@
       sections.forEach((s) => chapterObserver.observe(s));
 
       /**
-       * 4. REAL-TIME SCROLL PERCENTAGE & VELOCITY SKEW PHYSICS
+       * 4. SCROLL TELEMETRY PERCENTAGE + SUBTLE VELOCITY SKEW
        */
-      let lastScrollY = window.scrollY;
-      let skewTarget = 0;
-      let skewCurrent = 0;
       const skewEls = Array.from(document.querySelectorAll('.velocity-skew'));
+      let lastScrollY = window.scrollY;
+      let skewResetTimer = null;
 
       window.addEventListener('scroll', () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(1, Math.max(0, window.scrollY / max));
-        window.__lusionState.scrollPct = pct;
-        dockPct.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
 
-        const delta = window.scrollY - lastScrollY;
-        lastScrollY = window.scrollY;
-        window.__lusionState.scrollVelocity = Math.max(-40, Math.min(40, delta));
-        skewTarget = Math.max(-2.2, Math.min(2.2, delta * 0.045));
+        if (dockPct) dockPct.textContent = String(pct).padStart(2, '0') + '%';
+
+        const delta = scrollTop - lastScrollY;
+        lastScrollY = scrollTop;
+        window.__lusionState.scrollPct = pct / 100;
+        window.__lusionState.scrollVelocity = Math.max(-60, Math.min(60, delta));
+
+        const clampedSkew = Math.max(-1.5, Math.min(1.5, delta * 0.04));
+        skewEls.forEach((el) => {
+          el.style.transform = `skewY(${clampedSkew.toFixed(2)}deg)`;
+        });
+
+        clearTimeout(skewResetTimer);
+        skewResetTimer = setTimeout(() => {
+          window.__lusionState.scrollVelocity = 0;
+          skewEls.forEach((el) => {
+            el.style.transform = 'skewY(0deg)';
+          });
+        }, 120);
       }, { passive: true });
 
-      function animateVelocityLoop() {
-        skewCurrent += (skewTarget - skewCurrent) * 0.1;
-        skewTarget *= 0.88;
-        window.__lusionState.scrollVelocity *= 0.92;
-        if (Math.abs(skewCurrent) > 0.01) {
-          const t = `skewY(${skewCurrent.toFixed(3)}deg)`;
-          skewEls.forEach((el) => { el.style.transform = t; });
-        } else if (skewCurrent !== 0) {
-          skewCurrent = 0;
-          skewEls.forEach((el) => { el.style.transform = ''; });
-        }
-        requestAnimationFrame(animateVelocityLoop);
-      }
-      animateVelocityLoop();
-
       /**
-       * 5. FULL-SCREEN MENU & KEYBOARD SHORTCUTS
+       * 5. FULL-SCREEN MENU & KEYBOARD CHAPTER TRANSITIONS (ArrowDown / ArrowUp / J / K)
        */
       function setMenuOpen(open) {
         menuOpen = open;
@@ -2164,7 +2211,7 @@
       menuCloseBtn.addEventListener('click', () => setMenuOpen(false));
 
       document.addEventListener('keydown', (e) => {
-        if (e.target.closest('input, textarea')) return;
+        if (e.target.closest('input, textarea, select')) return;
         const k = e.key.toLowerCase();
         if (k === 'm' || k === 'i') {
           e.preventDefault();
@@ -2172,14 +2219,16 @@
         } else if (e.key === 'Escape') {
           if (menuOpen) setMenuOpen(false);
           closeLightbox();
-        } else if (!menuOpen && k === 'j') {
+        } else if (!menuOpen && (e.key === 'ArrowDown' || e.key === 'PageDown' || k === 'j')) {
           e.preventDefault();
+          if (isTransitioning) return;
           const next = Math.min(sections.length - 1, activeIdx + 1);
-          sections[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (!menuOpen && k === 'k') {
+          if (next !== activeIdx) transitionToChapter(next);
+        } else if (!menuOpen && (e.key === 'ArrowUp' || e.key === 'PageUp' || k === 'k')) {
           e.preventDefault();
+          if (isTransitioning) return;
           const prev = Math.max(0, activeIdx - 1);
-          sections[prev].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (prev !== activeIdx) transitionToChapter(prev);
         }
       });
 
@@ -2208,14 +2257,14 @@
       });
 
       /**
-       * 7. MAGNETIC BUTTONS & LABELED CURSOR ORB
+       * 7. MAGNETIC BUTTONS, TACTILE CARD SPOTLIGHT/TILT & DUAL PRECISION CURSOR
        */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         document.querySelectorAll('.magnetic-el').forEach((el) => {
           el.addEventListener('mousemove', (e) => {
             const rect = el.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.30;
             el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
           });
           el.addEventListener('mouseleave', () => {
@@ -2223,6 +2272,29 @@
           });
         });
 
+        // Radial spotlight sheen tracking across studio panels
+        document.querySelectorAll('.studio-panel').forEach((panel) => {
+          panel.addEventListener('pointermove', (e) => {
+            const rect = panel.getBoundingClientRect();
+            panel.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            panel.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+
+        // Subtle tactile 3D tilt on discipline & philosophy cards
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+            const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+            card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+
+        const dot = document.getElementById('cursorDot');
         const orb = document.getElementById('cursorOrb');
         const orbText = document.getElementById('cursorText');
         let cx = window.innerWidth / 2;
@@ -2233,11 +2305,23 @@
         window.addEventListener('mousemove', (e) => {
           tx = e.clientX;
           ty = e.clientY;
+          dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
         }, { passive: true });
 
+        window.addEventListener('pointerdown', (e) => {
+          orb.classList.add('is-pressed');
+          const ripple = document.createElement('div');
+          ripple.className = 'cursor-ripple';
+          ripple.style.left = e.clientX + 'px';
+          ripple.style.top = e.clientY + 'px';
+          document.body.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 680);
+        });
+        window.addEventListener('pointerup', () => orb.classList.remove('is-pressed'));
+
         function loopOrb() {
-          cx += (tx - cx) * 0.18;
-          cy += (ty - cy) * 0.18;
+          cx += (tx - cx) * 0.16;
+          cy += (ty - cy) * 0.16;
           orb.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
           requestAnimationFrame(loopOrb);
         }
@@ -2247,16 +2331,24 @@
           target.addEventListener('mouseenter', () => {
             orbText.textContent = target.dataset.cursor;
             orb.classList.add('is-labeled');
+            dot.classList.add('is-hidden');
           });
           target.addEventListener('mouseleave', () => {
             orbText.textContent = '';
             orb.classList.remove('is-labeled');
+            dot.classList.remove('is-hidden');
           });
         });
 
         document.querySelectorAll('iframe, video').forEach((el) => {
-          el.addEventListener('mouseenter', () => orb.classList.add('is-hidden'));
-          el.addEventListener('mouseleave', () => orb.classList.remove('is-hidden'));
+          el.addEventListener('mouseenter', () => {
+            orb.classList.add('is-hidden');
+            dot.classList.add('is-hidden');
+          });
+          el.addEventListener('mouseleave', () => {
+            orb.classList.remove('is-hidden');
+            dot.classList.remove('is-hidden');
+          });
         });
       }
 
@@ -2327,114 +2419,42 @@
         });
       });
 
-      /**
-       * 11. GENERATIVE AMBIENT STUDIO SOUND (Web Audio API)
-       */
-      const soundBtn = document.getElementById('soundToggle');
-      const soundText = document.getElementById('soundText');
-      let audioCtx = null;
-      let masterGain = null;
-      let playing = false;
-
-      soundBtn.addEventListener('click', async () => {
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            audioCtx = new Ctx();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(420, audioCtx.currentTime);
-
-            // Warm luminous major-9th studio pad
-            [110.0, 164.81, 220.0, 277.18, 329.63].forEach((freq, i) => {
-              const osc = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-              osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-              osc.detune.setValueAtTime((i - 2) * 3, audioCtx.currentTime);
-              g.gain.setValueAtTime(i < 2 ? 0.11 : 0.035, audioCtx.currentTime);
-              osc.connect(g);
-              g.connect(filter);
-              osc.start();
-            });
-
-            filter.connect(masterGain);
-            masterGain.connect(audioCtx.destination);
-          }
-          if (audioCtx.state === 'suspended') await audioCtx.resume();
-          playing = !playing;
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.setTargetAtTime(playing ? 0.16 : 0.0001, audioCtx.currentTime, 0.45);
-          soundBtn.classList.toggle('is-playing', playing);
-          soundBtn.setAttribute('aria-pressed', String(playing));
-          if (soundText) soundText.textContent = playing ? 'On' : 'Sound';
-        } catch (err) {
-          // Safe fallback
-        }
-      });
-
       applyChapter(0);
     })();
 
     /**
-     * 12. OPENING CURVED PRELOADER + GSAP CLIP-PATH SCROLL CHOREOGRAPHY
+     * 11. IMMEDIATE ARCHITECTURAL HERO PRESENTATION + GSAP SCROLL CHOREOGRAPHY
+     * Zero fake loading screen — opens directly with a razor-sharp horizon rule draw,
+     * masked headline rise, and staggered editorial reveal.
      */
-    function initPreloaderAndScroll() {
-      const preloader = document.getElementById('preloader');
-      const preloaderPath = document.getElementById('preloaderPath');
-      const preloaderContent = document.getElementById('preloaderContent');
-      const preloaderCount = document.getElementById('preloaderCount');
-
-      if (typeof gsap === 'undefined') {
-        if (preloader) preloader.remove();
-        return;
-      }
+    function initHeroEntranceAndScroll() {
+      if (typeof gsap === 'undefined') return;
 
       try {
-        const counter = { val: 0 };
-        const introTl = gsap.timeline();
-
+        const introTl = gsap.timeline({ delay: 0.08 });
         introTl
-          .to(counter, {
-            val: 100,
-            duration: 0.78,
-            ease: 'power3.inOut',
-            onUpdate: () => {
-              preloaderCount.textContent = String(Math.round(counter.val)).padStart(3, '0');
-            },
-          })
-          .to(preloaderContent, { opacity: 0, y: -24, duration: 0.28, ease: 'power2.in' })
-          .to(preloaderPath, {
-            attr: { d: 'M 0 0 L 100 0 L 100 100 Q 50 45 0 100 Z' },
-            duration: 0.32,
-            ease: 'power2.in',
-          }, '-=0.14')
-          .to(preloaderPath, {
-            attr: { d: 'M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z' },
-            duration: 0.46,
-            ease: 'power4.out',
-            onComplete: () => preloader.remove(),
+          .from('.hero-rule', {
+            scaleX: 0,
+            duration: 0.9,
+            ease: 'power4.inOut',
+            clearProps: 'transform',
           })
           .from('.hero-headline', {
-            yPercent: 115,
-            rotate: 2.2,
-            duration: 1.0,
-            stagger: 0.12,
+            yPercent: 112,
+            rotate: 1.8,
+            duration: 0.95,
+            stagger: 0.11,
             ease: 'power4.out',
             clearProps: 'transform',
-          }, '-=0.38')
+          }, '-=0.65')
           .from('.hero-stagger', {
-            y: 26,
+            y: 22,
             opacity: 0,
-            duration: 0.85,
+            duration: 0.8,
             stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
-          }, '-=0.72');
+          }, '-=0.65');
 
         if (typeof ScrollTrigger === 'undefined') return;
         gsap.registerPlugin(ScrollTrigger);
@@ -2487,15 +2507,15 @@
           }
         });
       } catch (err) {
-        if (preloader) preloader.remove();
+        // Ensure content stays visible if GSAP fails
       }
     }
 
     /**
-     * 13. THREE.JS LUSION-INSPIRED TACTILE 3D SCULPTURAL ENGINE
-     * 6 distinct glossy/metallic discipline sculptures + 18 magnetic orbiting spheres
-     * with smooth spring transitions, vibrant 3-point studio lights, scroll velocity torque,
-     * and interactive pointer repulsion / click shockwaves.
+     * 12. STUDIO-LIT HIGH-DEFINITION THREE.JS SCULPTURAL ENGINE
+     * Generates a procedural softbox studio PMREM environment map + machined micro-bump
+     * texture so every 3D hardware sculpture has crisp reflections, architectural wire
+     * contours, and a depth-rippled topographic horizon mesh behind it.
      */
     function initLusion3D() {
       if (typeof THREE === 'undefined') return;
@@ -2507,48 +2527,124 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
+        renderer.toneMappingExposure = 1.18;
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0, 16);
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 19);
 
-        // Vibrant 3-point Studio Lighting Rig (smoothly color-lerps per chapter)
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
-        scene.add(ambientLight);
+        // Procedural High-Contrast Studio Softbox Environment Map
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        pmremGenerator.compileEquirectangularShader();
+        const envCanvas = document.createElement('canvas');
+        envCanvas.width = 512;
+        envCanvas.height = 256;
+        const ectx = envCanvas.getContext('2d');
+        const bgGrad = ectx.createLinearGradient(0, 0, 0, 256);
+        bgGrad.addColorStop(0, '#0F152A');
+        bgGrad.addColorStop(0.48, '#2C385E');
+        bgGrad.addColorStop(0.52, '#FFFFFF');
+        bgGrad.addColorStop(0.62, '#1A2036');
+        bgGrad.addColorStop(1, '#070912');
+        ectx.fillStyle = bgGrad;
+        ectx.fillRect(0, 0, 512, 256);
+        ectx.fillStyle = '#FFFFFF';
+        ectx.fillRect(40, 24, 150, 32);
+        ectx.fillRect(290, 42, 180, 22);
+        ectx.fillStyle = 'rgba(255,255,255,0.65)';
+        ectx.fillRect(90, 170, 330, 16);
+        const envTex = new THREE.CanvasTexture(envCanvas);
+        envTex.mapping = THREE.EquirectangularReflectionMapping;
+        scene.environment = pmremGenerator.fromEquirectangular(envTex).texture;
+        envTex.dispose();
+        pmremGenerator.dispose();
 
-        const keyLight = new THREE.PointLight(0x1A2FFB, 3.2, 42);
-        keyLight.position.set(8, 7, 10);
+        // Procedural brushed/machined micro-bump texture
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = 256;
+        bumpCanvas.height = 256;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          const v = 112 + Math.floor(Math.random() * 34);
+          bctx.fillStyle = `rgb(${v},${v},${v})`;
+          bctx.fillRect(0, y, 256, 1);
+        }
+        const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+        bumpTex.wrapS = THREE.RepeatWrapping;
+        bumpTex.wrapT = THREE.RepeatWrapping;
+        bumpTex.repeat.set(4, 4);
+
+        // Sharp 3-point Studio Lighting Rig
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1b2238, 0.85);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0x1A2FFB, 2.2);
+        keyLight.position.set(8, 10, 12);
         scene.add(keyLight);
 
-        const fillLight = new THREE.PointLight(0xFF3B5C, 2.4, 42);
-        fillLight.position.set(-9, -6, 9);
+        const fillLight = new THREE.PointLight(0xFF3B5C, 2.8, 45);
+        fillLight.position.set(-9, -6, 10);
         scene.add(fillLight);
 
-        const rimLight = new THREE.PointLight(0x00F0FF, 2.2, 42);
-        rimLight.position.set(0, 10, -6);
+        const rimLight = new THREE.PointLight(0x00F0FF, 3.0, 45);
+        rimLight.position.set(2, 10, -7);
         scene.add(rimLight);
 
-        // Shared tactile Lusion materials (glossy ceramic + brushed metallic)
+        // Defined tactile materials
         const primaryMat = new THREE.MeshPhysicalMaterial({
           color: 0x1A2FFB,
-          roughness: 0.18,
-          metalness: 0.22,
+          roughness: 0.2,
+          metalness: 0.52,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.12,
+          clearcoatRoughness: 0.08,
+          bumpMap: bumpTex,
+          bumpScale: 0.018,
+          envMapIntensity: 1.45,
         });
         const secondaryMat = new THREE.MeshPhysicalMaterial({
           color: 0xFF3B5C,
-          roughness: 0.22,
-          metalness: 0.35,
-          clearcoat: 0.85,
-          clearcoatRoughness: 0.15,
+          roughness: 0.16,
+          metalness: 0.65,
+          clearcoat: 0.9,
+          clearcoatRoughness: 0.1,
+          bumpMap: bumpTex,
+          bumpScale: 0.015,
+          envMapIntensity: 1.5,
         });
         const chromeMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.14,
-          metalness: 0.88,
+          color: 0xf4f6ff,
+          roughness: 0.12,
+          metalness: 0.94,
+          bumpMap: bumpTex,
+          bumpScale: 0.01,
+          envMapIntensity: 1.65,
         });
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0x1A2FFB,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.22,
+        });
+
+        // Background Architectural Wave Terrain
+        const terrainGeo = new THREE.PlaneGeometry(42, 24, 48, 28);
+        const terrainPos = terrainGeo.attributes.position;
+        const terrainBaseZ = new Float32Array(terrainPos.count);
+        for (let i = 0; i < terrainPos.count; i++) {
+          terrainBaseZ[i] = terrainPos.getZ(i);
+        }
+        const terrainMat = new THREE.MeshBasicMaterial({
+          color: 0x1A2FFB,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.085,
+        });
+        const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+        terrainMesh.rotation.x = -Math.PI * 0.36;
+        terrainMesh.position.set(0, -5.6, -7.5);
+        scene.add(terrainMesh);
 
         // Root stage that glides smoothly across viewport zones
         const stage = new THREE.Group();
@@ -2557,31 +2653,36 @@
 
         const assemblies = [];
 
-        // 0 · HERO / PHILOSOPHY / CONNECT: Glossy Sculptural TorusKnot + Halo Ring
+        // 0 · HERO / PHILOSOPHY / CONNECT: Precision Machined TorusKnot + Dual Technical Calibration Rings
         const gHero = new THREE.Group();
-        gHero.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.75, 0.56, 140, 28, 2, 3), primaryMat));
-        const heroRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.09, 20, 96), secondaryMat);
+        const knotGeo = new THREE.TorusKnotGeometry(1.72, 0.54, 160, 32, 2, 3);
+        gHero.add(new THREE.Mesh(knotGeo, primaryMat));
+        gHero.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.76, 0.57, 72, 12, 2, 3), wireMat));
+        const heroRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.08, 24, 100), secondaryMat);
         heroRing.rotation.x = Math.PI * 0.36;
-        gHero.add(heroRing);
+        const heroRingOuter = new THREE.Mesh(new THREE.TorusGeometry(3.65, 0.03, 16, 100), chromeMat);
+        heroRingOuter.rotation.y = Math.PI * 0.28;
+        gHero.add(heroRing, heroRingOuter);
         stage.add(gHero);
         assemblies.push(gHero);
 
-        // 1 · ASSISTIVE: Ergonomic Interlocking Biomimetic Loops + Tactile Joint Core
+        // 1 · ASSISTIVE: Ergonomic Interlocking Biomimetic Loops + Articulated Chrome Joint
         const gAssist = new THREE.Group();
-        const loopA = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.42, 28, 84), primaryMat);
-        const loopB = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.42, 28, 84), secondaryMat);
+        const loopA = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.4, 32, 96), primaryMat);
+        const loopB = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.4, 32, 96), secondaryMat);
         loopB.rotation.x = Math.PI / 2;
         loopB.rotation.y = Math.PI / 5;
-        const jointCore = new THREE.Mesh(new THREE.SphereGeometry(0.92, 36, 36), chromeMat);
-        gAssist.add(loopA, loopB, jointCore);
+        const jointCore = new THREE.Mesh(new THREE.SphereGeometry(0.95, 42, 42), chromeMat);
+        const assistCage = new THREE.Mesh(new THREE.IcosahedronGeometry(2.85, 1), wireMat);
+        gAssist.add(loopA, loopB, jointCore, assistCage);
         gAssist.scale.setScalar(0.001);
         stage.add(gAssist);
         assemblies.push(gAssist);
 
-        // 2 · MECHANICAL HARDWARE: Interlocking Precision Gear Rotor
+        // 2 · MECHANICAL HARDWARE: Machined Spur Gear Rotor + Outer Pitch Ring
         const gMech = new THREE.Group();
-        gMech.add(new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.36, 20, 64), primaryMat));
-        const toothGeo = new THREE.BoxGeometry(0.46, 0.72, 0.65);
+        gMech.add(new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.36, 24, 72), primaryMat));
+        const toothGeo = new THREE.BoxGeometry(0.46, 0.74, 0.66);
         for (let i = 0; i < 12; i++) {
           const ang = (i / 12) * Math.PI * 2;
           const tooth = new THREE.Mesh(toothGeo, i % 2 === 0 ? primaryMat : secondaryMat);
@@ -2589,42 +2690,45 @@
           tooth.rotation.z = ang + Math.PI / 2;
           gMech.add(tooth);
         }
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.35, 32), chromeMat);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 1.4, 36), chromeMat);
         hub.rotation.x = Math.PI / 2;
-        gMech.add(hub);
+        const pitchRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.035, 16, 80), chromeMat);
+        gMech.add(hub, pitchRing);
         gMech.scale.setScalar(0.001);
         stage.add(gMech);
         assemblies.push(gMech);
 
-        // 3 · EMBEDDED SYSTEMS: Faceted Icosahedron Core + Gyroscopic Rings
+        // 3 · EMBEDDED SYSTEMS: Faceted Processor Core + Precision Gyroscopic Rings
         const gEmbed = new THREE.Group();
-        gEmbed.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 0), primaryMat));
-        const orb1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.08, 16, 80), secondaryMat);
+        gEmbed.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.72, 0), primaryMat));
+        gEmbed.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.15, 1), wireMat));
+        const orb1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.08, 20, 90), secondaryMat);
         orb1.rotation.x = 1.1;
-        const orb2 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.06, 16, 80), chromeMat);
+        const orb2 = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.055, 20, 90), chromeMat);
         orb2.rotation.y = 1.1;
         gEmbed.add(orb1, orb2);
         gEmbed.scale.setScalar(0.001);
         stage.add(gEmbed);
         assemblies.push(gEmbed);
 
-        // 4 · COMMUNITY (DRUM PROJECT): Three Concentric Acoustic Resonance Rings
+        // 4 · COMMUNITY (DRUM PROJECT): Concentric Acoustic Resonance Rings
         const gComm = new THREE.Group();
         [1.15, 2.05, 2.95].forEach((r, idx) => {
           const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(r, 0.22 - idx * 0.03, 24, 80),
+            new THREE.TorusGeometry(r, 0.22 - idx * 0.03, 28, 90),
             idx === 1 ? secondaryMat : primaryMat
           );
           ring.userData.phase = idx * 1.1;
           gComm.add(ring);
         });
+        gComm.add(new THREE.Mesh(new THREE.SphereGeometry(0.58, 32, 32), chromeMat));
         gComm.scale.setScalar(0.001);
         stage.add(gComm);
         assemblies.push(gComm);
 
         // 5 · QUANTITATIVE RESEARCH: 3x3x3 Floating Markov Lattice Matrix
         const gQuant = new THREE.Group();
-        const nodeGeo = new THREE.BoxGeometry(0.54, 0.54, 0.54);
+        const nodeGeo = new THREE.BoxGeometry(0.52, 0.52, 0.52);
         for (let x = -1; x <= 1; x++) {
           for (let y = -1; y <= 1; y++) {
             for (let z = -1; z <= 1; z++) {
@@ -2640,24 +2744,25 @@
         stage.add(gQuant);
         assemblies.push(gQuant);
 
-        // 18 Magnetic Floating Tactile Spheres scattered in depth
+        // 16 Magnetic Tactile Metallic Spheres & Faceted Pins in depth
         const floaters = [];
-        const sphereGeo = new THREE.SphereGeometry(1, 24, 24);
-        for (let i = 0; i < 18; i++) {
-          const r = 0.18 + Math.random() * 0.42;
+        const sphereGeo = new THREE.SphereGeometry(1, 28, 28);
+        const octGeo = new THREE.OctahedronGeometry(1, 0);
+        for (let i = 0; i < 16; i++) {
+          const r = 0.16 + Math.random() * 0.34;
           const mat = i % 3 === 0 ? primaryMat : i % 3 === 1 ? secondaryMat : chromeMat;
-          const m = new THREE.Mesh(sphereGeo, mat);
+          const m = new THREE.Mesh(i % 4 === 0 ? octGeo : sphereGeo, mat);
           m.scale.setScalar(r);
           const bx = (Math.random() - 0.5) * 24;
           const by = (Math.random() - 0.5) * 14;
-          const bz = -5 + Math.random() * 7;
+          const bz = -4.5 + Math.random() * 6.5;
           m.position.set(bx, by, bz);
           scene.add(m);
           floaters.push({
             mesh: m,
             bx, by, bz,
             vx: 0, vy: 0,
-            speed: 0.4 + Math.random() * 0.9,
+            speed: 0.4 + Math.random() * 0.85,
             phase: Math.random() * Math.PI * 2,
           });
         }
@@ -2687,7 +2792,7 @@
           const world = SCENE_WORLDS[st.theme] || SCENE_WORLDS.hero;
           const isMobile = window.innerWidth < 960;
 
-          // Smoothly interpolate vibrant material & light palette
+          // Smoothly interpolate vibrant material, wireframe & light palette
           tPrimary.setHex(world.primary);
           tSecondary.setHex(world.secondary);
           tRim.setHex(world.rim);
@@ -2697,9 +2802,20 @@
 
           primaryMat.color.copy(cPrimary);
           secondaryMat.color.copy(cSecondary);
+          wireMat.color.copy(cPrimary);
+          terrainMat.color.copy(cPrimary);
           keyLight.color.copy(cPrimary);
           fillLight.color.copy(cSecondary);
           rimLight.color.copy(cRim);
+
+          // Animate subtle architectural horizon terrain wave
+          for (let i = 0; i < terrainPos.count; i++) {
+            const px = terrainPos.getX(i);
+            const py = terrainPos.getY(i);
+            const wave = Math.sin(px * 0.24 + clockTime * 0.9) * Math.cos(py * 0.26 + clockTime * 0.7) * 0.85;
+            terrainPos.setZ(i, terrainBaseZ[i] + wave);
+          }
+          terrainPos.needsUpdate = true;
 
           // Stage position glides cleanly between left/right zones + mouse parallax
           const targetX = (isMobile ? 0 : world.x) + mx * 1.1;
@@ -2708,7 +2824,7 @@
           stage.position.y += (targetY - stage.position.y) * 0.055;
 
           // Scroll velocity torque + mouse rotational tilt
-          const velBoost = st.scrollVelocity * 0.0022;
+          const velBoost = st.scrollVelocity * 0.0024;
           stage.rotation.y += 0.006 + velBoost;
           stage.rotation.x += ((my * 0.45) - stage.rotation.x) * 0.05;
 
@@ -2729,8 +2845,10 @@
           // Specialized secondary motion per active sculpture
           if (gComm.visible) {
             gComm.children.forEach((ring) => {
-              const s = 1 + Math.sin(clockTime * 2.2 - ring.userData.phase) * 0.06;
-              ring.scale.set(s, s, 1);
+              if (ring.userData.phase !== undefined) {
+                const s = 1 + Math.sin(clockTime * 2.2 - ring.userData.phase) * 0.06;
+                ring.scale.set(s, s, 1);
+              }
             });
           }
           if (gQuant.visible) {
@@ -2742,7 +2860,7 @@
             });
           }
 
-          // Magnetic pointer repulsion + click shockwave on floating spheres
+          // Magnetic pointer repulsion + click shockwave on floating shapes
           const mouseWorldX = mx * 11;
           const mouseWorldY = my * 6.5;
           floaters.forEach((f) => {
@@ -2764,7 +2882,6 @@
               f.vy += (f.by / rDist) * st.pulse * 0.09;
             }
 
-            // Spring back to organic orbit
             f.vx += (floatX - f.mesh.position.x) * 0.035;
             f.vy += (floatY - f.mesh.position.y) * 0.035;
             f.vx *= 0.86;
@@ -2772,8 +2889,12 @@
 
             f.mesh.position.x += f.vx;
             f.mesh.position.y += f.vy;
+            f.mesh.rotation.x += 0.007;
+            f.mesh.rotation.y += 0.009;
           });
 
+          // Smooth camera ease-in from depth on initial load + mouse parallax
+          camera.position.z += (15.5 - camera.position.z) * 0.045;
           camera.position.x += (mx * 0.9 - camera.position.x) * 0.04;
           camera.position.y += (my * 0.6 - camera.position.y) * 0.04;
           camera.lookAt(0, 0, 0);
@@ -2788,14 +2909,23 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
         });
       } catch (err) {
-        // Fallback smoothly to CSS ambient chromatic gradients if WebGL is unavailable
+        // Fallback smoothly to CSS architectural grid & chromatic backdrop
       }
     }
 
-    window.addEventListener('load', () => {
+    let hasBooted = false;
+    function bootPortfolio() {
+      if (hasBooted) return;
+      hasBooted = true;
       initLusion3D();
-      initPreloaderAndScroll();
-    });
+      initHeroEntranceAndScroll();
+    }
+
+    if (document.readyState === 'complete') {
+      bootPortfolio();
+    } else {
+      window.onload = bootPortfolio;
+    }
   </script>
 </body>
 </html>
